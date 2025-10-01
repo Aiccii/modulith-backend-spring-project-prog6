@@ -1,0 +1,15 @@
+package be.kdg.backend.restaurant.domain;
+
+public class Restaurant {
+
+    private String name;
+    private Address address;
+    private String email;
+    private String imageUrl;
+    private CuisineType cuisineType;
+    private Integer preparationTimeInMinutes;
+    private OpeningHours openingHours;
+
+
+
+}
