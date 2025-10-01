@@ -1,4 +1,16 @@
 package be.kdg.backend.restaurant.ports.out;
 
+
+import be.kdg.backend.restaurant.domain.DishId;
+import be.kdg.backend.restaurant.domain.dish.Dish;
+
+import java.util.List;
+import java.util.Optional;
+
 public interface LoadDishPort {
+
+    Optional<Dish> loadById(DishId id);
+
+    List<Dish> loadAll();
+
 }

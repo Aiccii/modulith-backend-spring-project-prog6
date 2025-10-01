@@ -2,7 +2,7 @@ package be.kdg.backend.restaurant.domain.dish;
 
 public class Dish {
 
-    private Integer id;
+    private DishId dishId;
     private String name;
     private DishType dishType;
     private FoodTags foodTags;
