@@ -18,7 +18,7 @@ public class Restaurant {
     private final Integer preparationTimeInMinutes;
     private final OpeningHours openingHours;
 
-    private final RestaurantEventWindow eventWindow;
+    private RestaurantEventWindow eventWindow;
 
     private final List<DomainEvent> uncommittedEvents = new ArrayList<>();
 
@@ -53,9 +53,26 @@ public class Restaurant {
 
 
 
+    public Restaurant(RestaurantId restaurantId, String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHours openingHours) {
+        this.id = restaurantId;
+        this.name = name;
+        this.address = address;
+        this.email = email;
+        this.imageUrl = imageUrl;
+        this.cuisineType = cuisineType;
+        this.preparationTimeInMinutes = preparationTimeInMinutes;
+        this.openingHours = openingHours;
+    }
 
-
-
+    public Restaurant(String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHours openingHours) {
+        this.name = name;
+        this.address = address;
+        this.email = email;
+        this.imageUrl = imageUrl;
+        this.cuisineType = cuisineType;
+        this.preparationTimeInMinutes = preparationTimeInMinutes;
+        this.openingHours = openingHours;
+    }
 
     public RestaurantId getId() {
         return id;
@@ -92,5 +109,9 @@ public class Restaurant {
 
     public List<DomainEvent> getUncommittedEvents() {
         return uncommittedEvents;
+    }
+
+    public RestaurantEventWindow getEventWindow() {
+        return eventWindow;
     }
 }

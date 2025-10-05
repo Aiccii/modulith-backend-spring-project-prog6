@@ -3,8 +3,6 @@ package be.kdg.backend.restaurant.ports.in.restaurant;
 import be.kdg.backend.restaurant.domain.restaurant.Restaurant;
 import org.springframework.util.Assert;
 
-import java.math.BigDecimal;
-
 public record CreateRestaurantCommand(Restaurant restaurant) {
 
     public CreateRestaurantCommand {

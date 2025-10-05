@@ -5,7 +5,9 @@ import be.kdg.backend.common.events.EventCatalogue;
 import be.kdg.backend.common.events.PriceRangeDecreaseEvent;
 import be.kdg.backend.common.events.PriceRangeIncreaseEvent;
 import be.kdg.backend.restaurant.domain.restaurant.*;
-import be.kdg.backend.restaurant.ports.out.restaurant.LoadRestaurants;
+import be.kdg.backend.restaurant.ports.out.restaurant.CreateRestaurantPort;
+import be.kdg.backend.restaurant.ports.out.restaurant.DeleteRestaurantPort;
+import be.kdg.backend.restaurant.ports.out.restaurant.LoadRestaurantsPort;
 import be.kdg.backend.restaurant.ports.out.restaurant.UpdateRestaurantsPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,7 +19,7 @@ import java.util.UUID;
 
 
 @Repository
-public class RestaurantJpaAdapter implements LoadRestaurants, UpdateRestaurantsPort {
+public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaurantsPort, CreateRestaurantPort, DeleteRestaurantPort {
 
     private static final Logger log = LoggerFactory.getLogger(RestaurantJpaAdapter.class);
 
@@ -146,12 +148,96 @@ public class RestaurantJpaAdapter implements LoadRestaurants, UpdateRestaurantsP
     }
 
 
-    private Address mapAddressJpaToDomain(AddressJpaEntity addressJpa) {
-        return new Address(addressJpa.getStreet(), addressJpa.getCity(), addressJpa.getPostalCode(), addressJpa.getCity(), addressJpa.getCountry());
+    private Address mapAddressJpaToDomain(AddressJpaEntity jpa) {
+        return new Address(
+                jpa.getStreet(),
+                jpa.getNumber(),
+                jpa.getPostalCode(),
+                jpa.getCity(),
+                jpa.getCountry()
+        );
     }
 
+
     private OpeningHours mapOpeningHoursJpaToDomain(OpeningHoursJpaEntity openingHoursJpa) {
-        return new OpeningHours(openingHoursJpa.getDayOfWeek(), openingHoursJpa.getOpeningTime(), openingHoursJpa.getClosingTime());
+        return new OpeningHours(
+                openingHoursJpa.getDayOfWeek(),
+                openingHoursJpa.getOpeningTime(),
+                openingHoursJpa.getClosingTime()
+        );
+    }
+
+
+
+    /**
+     * @param restaurant
+     * @return
+     */
+    @Override
+    public Restaurant create(Restaurant restaurant) {
+        RestaurantJpaEntity entity = mapToJpa(restaurant);
+
+        RestaurantJpaEntity jpaEntity = repository.save(entity);
+
+        return mapToDomain(jpaEntity);
+    }
+
+    /**
+     * @param id
+     */
+    @Override
+    public void deleteRestaurant(Long id) {
+
+    }
+
+
+
+    private RestaurantJpaEntity mapToJpa(Restaurant restaurant) {
+        return new RestaurantJpaEntity(
+                restaurant.getId().uuid(),
+                restaurant.getName(),
+                mapAddressToJpa(restaurant.getAddress()),
+                restaurant.getEmail(),
+                restaurant.getImageUrl(),
+                restaurant.getCuisineType(),
+                restaurant.getPreparationTimeInMinutes(),
+                mapOpeningHoursToJpa(restaurant.getOpeningHours())
+        );
+    }
+
+
+    private Restaurant mapToDomain(RestaurantJpaEntity entity) {
+        return new Restaurant(
+                RestaurantId.of(entity.getId()),
+                entity.getName(),
+                mapAddressJpaToDomain(entity.getAddress()),
+                entity.getEmail(),
+                entity.getImageUrl(),
+                entity.getCuisineType(),
+                entity.getPreparationTimeInMinutes(),
+                mapOpeningHoursJpaToDomain(entity.getOpeningHours())
+        );
+    }
+
+    // address and opening hours mappers
+    private AddressJpaEntity mapAddressToJpa(Address address) {
+        return new AddressJpaEntity(
+                address.getStreet(),
+                address.getNumber(),
+                address.getNumber(),
+                address.getCity(),
+                address.getPostalCode()
+        );
+    }
+
+
+
+    private OpeningHoursJpaEntity mapOpeningHoursToJpa(OpeningHours openingHours) {
+        return new OpeningHoursJpaEntity(
+                openingHours.getOpeningTime(),
+                openingHours.getClosingTime(),
+                openingHours.getDayOfWeek()
+        );
     }
 
 

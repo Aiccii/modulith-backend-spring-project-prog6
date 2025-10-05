@@ -5,9 +5,8 @@ import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
-public interface LoadRestaurants {
+public interface LoadRestaurantsPort {
 
     Optional<Restaurant> findById(RestaurantId id);
     List<Restaurant> findAll();

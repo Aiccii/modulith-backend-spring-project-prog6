@@ -1,0 +1,22 @@
+POST http://localhost:8080/create-restaurant
+Content-Type: application/json
+
+{
+  "name": "Pasta Palace",
+  "address": {
+    "street": "Main Street 1",
+    "postalCode": "1000",
+    "city": "Brussels",
+    "country": "Belgium"
+  },
+  "email": "info@pastapalace.be",
+  "imageUrl": "https://example.com/pasta.jpg",
+  "cuisineType": "ITALIAN",
+  "preparationTimeInMinutes": 30,
+  "openingHours": {
+    "dayOfWeek": "TUESDAY",
+    "openTime": "10:00:00",
+    "closeTime": "22:00:00"
+  }
+}
+

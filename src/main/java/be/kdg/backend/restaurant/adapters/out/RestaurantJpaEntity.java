@@ -45,7 +45,7 @@ public class RestaurantJpaEntity {
     @Column(name = "price_range_date", nullable = false)
     private LocalDateTime priceRangeDate;
 
-    @Column(name = "price_range", nullable = false)
+    @Column(name = "price_range")
     @Enumerated(EnumType.STRING)
     private PriceRange priceRange;
 
