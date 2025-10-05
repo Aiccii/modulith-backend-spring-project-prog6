@@ -1,13 +1,10 @@
-package be.kdg.backend.restaurant.adapters.out;
+package be.kdg.backend.restaurant.adapters.out.restaurant;
 
-import be.kdg.backend.restaurant.domain.restaurant.Address;
 import be.kdg.backend.restaurant.domain.restaurant.CuisineType;
-import be.kdg.backend.restaurant.domain.restaurant.OpeningHours;
 import be.kdg.backend.restaurant.domain.restaurant.PriceRange;
 import jakarta.persistence.*;
 import lombok.Getter;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;

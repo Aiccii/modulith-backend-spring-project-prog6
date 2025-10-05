@@ -1,8 +1,6 @@
 package be.kdg.backend.restaurant.domain.restaurant;
 
 import be.kdg.backend.common.events.DomainEvent;
-import be.kdg.backend.restaurant.adapters.out.AddressJpaEntity;
-import be.kdg.backend.restaurant.adapters.out.OpeningHoursJpaEntity;
 
 import java.util.ArrayList;
 import java.util.List;

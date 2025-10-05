@@ -1,0 +1,14 @@
+### Create a new Dish
+POST http://localhost:8080/create-dish
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Spaghetti Carbonara",
+  "dishType": "MAIN",
+  "foodTags": "LACTOSE",
+  "description": "Classic Italian pasta with pancetta and parmesan",
+  "price": 14.5,
+  "imageUrl": "https://example.com/spaghetti.jpg",
+  "dishVisibility": "PUBLISHED"
+}

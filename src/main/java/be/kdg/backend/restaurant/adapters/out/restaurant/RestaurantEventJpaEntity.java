@@ -1,4 +1,4 @@
-package be.kdg.backend.restaurant.adapters.out;
+package be.kdg.backend.restaurant.adapters.out.restaurant;
 
 import be.kdg.backend.restaurant.domain.restaurant.PriceRange;
 import jakarta.persistence.*;

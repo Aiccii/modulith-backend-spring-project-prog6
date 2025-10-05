@@ -1,4 +1,4 @@
-package be.kdg.backend.restaurant.adapters.out;
+package be.kdg.backend.restaurant.adapters.out.restaurant;
 
 import jakarta.persistence.*;
 

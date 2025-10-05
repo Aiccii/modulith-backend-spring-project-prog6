@@ -1,7 +1,5 @@
-package be.kdg.backend.restaurant.adapters.out;
+package be.kdg.backend.restaurant.adapters.out.restaurant;
 
-import be.kdg.backend.restaurant.domain.restaurant.Restaurant;
-import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

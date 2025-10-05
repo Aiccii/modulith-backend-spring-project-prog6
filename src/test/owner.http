@@ -1,0 +1,11 @@
+### Create new owner
+POST http://localhost:8080/create-owner
+Content-Type: application/json
+Accept: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "password": "supersecret123"
+}
