@@ -5,11 +5,11 @@ import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface LoadRestaurants {
 
-    Optional<Restaurant> loadById(RestaurantId id);
-
-    List<Restaurant> loadAll();
+    Optional<Restaurant> findById(RestaurantId id);
+    List<Restaurant> findAll();
 
 }
