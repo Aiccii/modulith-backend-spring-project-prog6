@@ -1,6 +1,7 @@
 package be.kdg.backend.restaurant.core.owner;
 
 import be.kdg.backend.restaurant.domain.owner.Owner;
+import be.kdg.backend.restaurant.domain.owner.OwnerId;
 import be.kdg.backend.restaurant.domain.restaurant.Restaurant;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.owner.CreateOwnerCommand;
@@ -30,6 +31,7 @@ public class CreateOwnerUseCaseImpl implements CreateOwnerUseCase {
         log.info("Create owner command: {}", command);
 
         Owner owner = new Owner(
+                OwnerId.create(),
                 command.owner().getFirstName(),
                 command.owner().getLastName(),
                 command.owner().getEmail(),

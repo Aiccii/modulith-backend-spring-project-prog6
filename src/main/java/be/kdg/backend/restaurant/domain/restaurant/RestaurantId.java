@@ -8,14 +8,15 @@ public record RestaurantId(UUID uuid) {
         return new RestaurantId(uuid);
     }
 
+    // for testing
     public static RestaurantId create() {
-        return new RestaurantId(UUID.randomUUID());
+        return new RestaurantId(UUID.fromString("6d87fb1e-9665-4bd2-9be3-2e9abcd9d2c6"));
     }
 
-
-    //    public static PiggyBankNotFoundException notFoundForOwner(FamilyId owner) {
-//        return new PiggyBankNotFoundException(String.format("Piggybank not found for owner %s", owner.uuid().toString()));
+//    public static RestaurantId create() {
+//        return new RestaurantId(UUID.randomUUID());
 //    }
+
 
 
 

@@ -18,12 +18,14 @@ public class DishController {
     private final PublishDishUseCase publishDishUseCase;
     private final UnPublishDishUseCase unPublishDishUseCase;
     private final MarkDishOutOfStockUseCase markDishOutOfStockUseCase;
+    private final EditDishDraftUseCase editDraftDishUseCase;
 
-    public DishController(CreateDishUseCase createDishUseCase, PublishDishUseCase publishDishUseCase, UnPublishDishUseCase unPublishDishUseCase, MarkDishOutOfStockUseCase markDishOutOfStockUseCase) {
+    public DishController(CreateDishUseCase createDishUseCase, PublishDishUseCase publishDishUseCase, UnPublishDishUseCase unPublishDishUseCase, MarkDishOutOfStockUseCase markDishOutOfStockUseCase, EditDishDraftUseCase editDraftDishUseCase) {
         this.createDishUseCase = createDishUseCase;
         this.publishDishUseCase = publishDishUseCase;
         this.unPublishDishUseCase = unPublishDishUseCase;
         this.markDishOutOfStockUseCase = markDishOutOfStockUseCase;
+        this.editDraftDishUseCase = editDraftDishUseCase;
     }
 
     @PostMapping("/create-dish")

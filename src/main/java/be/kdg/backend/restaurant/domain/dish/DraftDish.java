@@ -22,5 +22,85 @@ public class DraftDish {
     private DishVisibility dishVisibility;
     private LocalDateTime createdAt;
     private LocalDateTime scheduledPublishAt;
+    private boolean published = false;
+
+    public DraftDish(DraftDishId id, DishId baseDishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
+        this.id = id;
+        this.baseDishId = baseDishId;
+        this.restaurantId = restaurantId;
+        this.name = name;
+        this.dishType = dishType;
+        this.foodTags = foodTags;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.dishVisibility = dishVisibility;
+        this.createdAt = createdAt;
+        this.scheduledPublishAt = scheduledPublishAt;
+    }
+
+
+
+
+    public DraftDish(DraftDishId id, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
+        this.id = id;
+        this.restaurantId = restaurantId;
+        this.name = name;
+        this.dishType = dishType;
+        this.foodTags = foodTags;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.dishVisibility = dishVisibility;
+        this.createdAt = createdAt;
+        this.scheduledPublishAt = scheduledPublishAt;
+    }
+
+    public DraftDish(DishId baseDishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
+        this.baseDishId = baseDishId;
+        this.restaurantId = restaurantId;
+        this.name = name;
+        this.dishType = dishType;
+        this.foodTags = foodTags;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.dishVisibility = dishVisibility;
+        this.createdAt = createdAt;
+        this.scheduledPublishAt = scheduledPublishAt;
+    }
+
+    public DraftDish(DraftDishId draftDishId, DishId dishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
+        this.id = draftDishId;
+        this.baseDishId = dishId;
+        this.restaurantId = restaurantId;
+        this.name = name;
+        this.dishType = dishType;
+        this.foodTags = foodTags;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.dishVisibility = dishVisibility;
+    }
+
+
+    public DraftDish(DraftDishId draftDishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
+        this.id = draftDishId;
+        this.restaurantId = restaurantId;
+        this.name = name;
+        this.dishType = dishType;
+        this.foodTags = foodTags;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.dishVisibility = dishVisibility;
+    }
+
+
+    public void markAsPublished() {
+        this.published = true;
+    }
+
+
 
 }

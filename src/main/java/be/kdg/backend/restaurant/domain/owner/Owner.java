@@ -28,6 +28,13 @@ public class Owner {
         this.restaurantId = restaurantId;
     }
 
+    public Owner(OwnerId id, String firstName, String lastName, String email, String password) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.password = password;
+    }
 
     public Owner(String firstName, String lastName, String password, String email) {
         this.firstName = firstName;
