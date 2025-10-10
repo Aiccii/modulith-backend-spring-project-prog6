@@ -13,3 +13,19 @@ Content-Type: application/json
   "imageUrl": "https://example.com/images/spaghetti-updated.jpg",
   "published": false
 }
+
+###
+POST http://localhost:8080/create-draft-dish
+Content-Type: application/json
+
+{
+  "restaurantId" : {
+    "uuid": "6d87fb1e-9665-4bd2-9be3-2e9abcd9d2c6"
+  },
+  "name": "Tomato Soup (Draft)",
+  "dishType": "STARTER",
+  "foodTags": "LACTOSE",
+  "description": "Creamy tomato soup with basil and olive oil.",
+  "price": 6.50,
+  "imageUrl": "https://example.com/images/tomato-soup.jpg"
+}

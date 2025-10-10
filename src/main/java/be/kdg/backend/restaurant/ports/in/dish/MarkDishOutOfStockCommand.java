@@ -8,7 +8,7 @@ public record MarkDishOutOfStockCommand(RestaurantId restaurantId, DishId dishId
 
     public MarkDishOutOfStockCommand {
         Assert.notNull(restaurantId, "restaurantId must not be null");
-        Assert.notNull(dishId, "dishId must not be null");
+        Assert.notNull(dishId, "draftDishId must not be null");
     }
 
 }
