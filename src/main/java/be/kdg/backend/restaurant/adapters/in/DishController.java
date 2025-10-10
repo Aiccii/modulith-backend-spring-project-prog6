@@ -17,11 +17,13 @@ public class DishController {
     private final CreateDishUseCase createDishUseCase;
     private final PublishDishUseCase publishDishUseCase;
     private final UnPublishDishUseCase unPublishDishUseCase;
+    private final MarkDishOutOfStockUseCase markDishOutOfStockUseCase;
 
-    public DishController(CreateDishUseCase createDishUseCase, PublishDishUseCase publishDishUseCase, UnPublishDishUseCase unPublishDishUseCase) {
+    public DishController(CreateDishUseCase createDishUseCase, PublishDishUseCase publishDishUseCase, UnPublishDishUseCase unPublishDishUseCase, MarkDishOutOfStockUseCase markDishOutOfStockUseCase) {
         this.createDishUseCase = createDishUseCase;
         this.publishDishUseCase = publishDishUseCase;
         this.unPublishDishUseCase = unPublishDishUseCase;
+        this.markDishOutOfStockUseCase = markDishOutOfStockUseCase;
     }
 
     @PostMapping("/create-dish")
@@ -65,6 +67,16 @@ public class DishController {
             @RequestParam UUID restaurantId) {
 
         Dish dish = unPublishDishUseCase.unPublishDish(new UnPublishDishCommand(RestaurantId.of(restaurantId), new DishId(dishId)));
+        return ResponseEntity.ok(DishDto.fromDomain(dish));
+    }
+
+
+    @PostMapping("/dishes/{dishId}/out-of-stock")
+    public ResponseEntity<DishDto> MarkOutOfStock(
+            @PathVariable UUID dishId,
+            @RequestParam UUID restaurantId) {
+
+        Dish dish = markDishOutOfStockUseCase.MarkDishOutOfStock(new MarkDishOutOfStockCommand(RestaurantId.of(restaurantId), new DishId(dishId)));
         return ResponseEntity.ok(DishDto.fromDomain(dish));
     }
 

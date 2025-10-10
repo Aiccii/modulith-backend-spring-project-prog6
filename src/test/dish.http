@@ -1,3 +1,6 @@
+@restaurantId = 6d87fb1e-9665-4bd2-9be3-2e9abcd9d2c4
+@dishId = 67300a22-5622-4797-ad49-62584f7892ad
+
 ### Create a new Dish
 POST http://localhost:8080/create-dish
 Content-Type: application/json
@@ -5,7 +8,7 @@ Accept: application/json
 
 {
   "restaurantId": {
-    "uuid": "6365ce37-c323-4309-abb3-45abde5f3efa"
+    "uuid": "{{restaurantId}}"
   },
   "name": "Spaghetti Carbonara",
   "dishType": "MAIN",
@@ -18,11 +21,13 @@ Accept: application/json
 
 ###
 
-POST http://localhost:8080/dishes/22d2968c-606f-4492-90c3-4df5b3216846/unpublish?restaurantId=6365ce37-c323-4309-abb3-45abde5f3efa
+POST http://localhost:8080/dishes/{{dishId}}/unpublish?restaurantId={{restaurantId}}
 Content-Type: application/json
 
-# 6365ce37-c323-4309-abb3-45abde5f3efa
+###
+POST http://localhost:8080/dishes/{{dishId}}/publish?restaurantId={{restaurantId}}
+Content-Type: application/json
 
 ###
-POST http://localhost:8080/dishes/22d2968c-606f-4492-90c3-4df5b3216846/publish?restaurantId=6365ce37-c323-4309-abb3-45abde5f3efa
+POST http://localhost:8080/dishes/{{dishId}}/out-of-stock?restaurantId={{restaurantId}}
 Content-Type: application/json

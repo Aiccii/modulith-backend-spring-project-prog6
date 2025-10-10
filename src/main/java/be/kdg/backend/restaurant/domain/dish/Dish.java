@@ -70,6 +70,10 @@ public class Dish {
         this.dishVisibility = DishVisibility.UNPUBLISHED;
     }
 
+    public void markOutOfStock() {
+        this.dishVisibility = DishVisibility.OUT_OF_STOCK;
+    }
+
 
     public Dish updateFromDraft(DraftDish draft) {
         this.name = draft.getName();

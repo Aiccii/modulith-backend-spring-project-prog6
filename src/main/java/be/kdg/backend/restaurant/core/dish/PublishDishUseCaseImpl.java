@@ -7,6 +7,8 @@ import be.kdg.backend.restaurant.domain.dish.*;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.dish.PublishDishCommand;
 import be.kdg.backend.restaurant.ports.in.dish.PublishDishUseCase;
+import be.kdg.backend.restaurant.ports.out.dish.LoadDishPort;
+import be.kdg.backend.restaurant.ports.out.dish.UpdateDishPort;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -19,12 +21,15 @@ import java.util.UUID;
 public class PublishDishUseCaseImpl implements PublishDishUseCase {
 
 
-    private final DishJpaRepository dishRepository;
+//    private final DishJpaRepository dishRepository;
+    private final UpdateDishPort updateDishPort; // TODO
+    private final LoadDishPort loadDishPort;
     private final RestaurantJpaRepository restaurantRepository;
 
 
-    public PublishDishUseCaseImpl(DishJpaRepository dishRepository, RestaurantJpaRepository restaurantRepository) {
-        this.dishRepository = dishRepository;
+    public PublishDishUseCaseImpl(UpdateDishPort updateDishPort, LoadDishPort loadDishPort, RestaurantJpaRepository restaurantRepository) {
+        this.updateDishPort = updateDishPort;
+        this.loadDishPort = loadDishPort;
         this.restaurantRepository = restaurantRepository;
     }
 
@@ -35,22 +40,13 @@ public class PublishDishUseCaseImpl implements PublishDishUseCase {
     @Override
     public Dish publishDish(PublishDishCommand publishDishCommand) {
 
-        Dish dish = dishRepository.findById(publishDishCommand.dishId().uuid()).map(
-                dishJpaEntity -> new Dish(DishId.of(dishJpaEntity.getId()),
-                        dishJpaEntity.getName(),
-                        dishJpaEntity.getDishType(),
-                        dishJpaEntity.getFoodTags(),
-                        dishJpaEntity.getDescription(),
-                        dishJpaEntity.getPrice(),
-                        dishJpaEntity.getImageUrl(),
-                        dishJpaEntity.getDishVisibility(),
-                        RestaurantId.of(dishJpaEntity.getRestaurantId()))
-        ).orElseThrow(() -> new IllegalArgumentException("Dish not found"));
+        Dish dish = loadDishPort.loadById(publishDishCommand
+                .dishId()).orElseThrow(() -> new IllegalArgumentException("Dish not found"));
 
         if (dish.getRestaurantId().equals(publishDishCommand.restaurantId())) {
             dish.publish();
-            dishRepository.save(new DishJpaEntity(
-                    dish.getDishId().uuid(),
+            updateDishPort.update(new Dish(
+                    dish.getDishId(),
                     dish.getName(),
                     dish.getDishType(),
                     dish.getFoodTags(),
@@ -58,7 +54,7 @@ public class PublishDishUseCaseImpl implements PublishDishUseCase {
                     dish.getPrice(),
                     dish.getImageUrl(),
                     dish.getDishVisibility(),
-                    dish.getRestaurantId().uuid()
+                    dish.getRestaurantId()
             ));
         }else {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Dish does not belong to this restaurant");
