@@ -1,4 +1,4 @@
 package be.kdg.backend.restaurant.domain.dish;
 
-public record DraftId() {
+public record DraftDishId() {
 }

@@ -1,9 +1,12 @@
 package be.kdg.backend.restaurant.core.restaurant;
 
+import be.kdg.backend.restaurant.domain.owner.Owner;
 import be.kdg.backend.restaurant.domain.restaurant.Restaurant;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.restaurant.CreateRestaurantCommand;
 import be.kdg.backend.restaurant.ports.in.restaurant.CreateRestaurantUseCase;
+import be.kdg.backend.restaurant.ports.out.owner.LoadOwnerPort;
+import be.kdg.backend.restaurant.ports.out.owner.UpdateOwnerPort;
 import be.kdg.backend.restaurant.ports.out.restaurant.CreateRestaurantPort;
 import be.kdg.backend.restaurant.ports.out.restaurant.LoadRestaurantsPort;
 import org.slf4j.Logger;
@@ -21,11 +24,16 @@ public class CreateRestaurantUseCaseImpl implements CreateRestaurantUseCase {
 
     private final CreateRestaurantPort createRestaurantPort;
     private final LoadRestaurantsPort loadRestaurantsPort;
+    private final UpdateOwnerPort updateOwnerPort;
+    private final LoadOwnerPort loadOwnerPort;
 
-    public CreateRestaurantUseCaseImpl(CreateRestaurantPort createRestaurantPort, LoadRestaurantsPort loadRestaurantsPort) {
+    public CreateRestaurantUseCaseImpl(CreateRestaurantPort createRestaurantPort, LoadRestaurantsPort loadRestaurantsPort, UpdateOwnerPort updateOwnerPort, LoadOwnerPort loadOwnerPort) {
         this.createRestaurantPort = createRestaurantPort;
         this.loadRestaurantsPort = loadRestaurantsPort;
+        this.updateOwnerPort = updateOwnerPort;
+        this.loadOwnerPort = loadOwnerPort;
     }
+
 
     /**
      * @param command
@@ -51,6 +59,13 @@ public class CreateRestaurantUseCaseImpl implements CreateRestaurantUseCase {
                 command.restaurant().getPreparationTimeInMinutes(),
                 command.restaurant().getOpeningHours()
         );
+
+        Owner owner = loadOwnerPort.loadById(command.ownerId())
+                .orElseThrow(() -> new IllegalArgumentException("owner not found"));
+
+        owner.setRestaurantId(restaurant.getId());
+
+        updateOwnerPort.updateOwner(owner);
 
         return this.createRestaurantPort.create(restaurant);
     }

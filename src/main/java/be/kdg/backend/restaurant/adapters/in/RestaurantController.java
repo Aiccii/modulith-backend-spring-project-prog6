@@ -1,6 +1,8 @@
 package be.kdg.backend.restaurant.adapters.in;
 
+import be.kdg.backend.restaurant.adapters.in.request.CreateRestaurantRequest;
 import be.kdg.backend.restaurant.adapters.in.response.RestaurantDto;
+import be.kdg.backend.restaurant.domain.owner.OwnerId;
 import be.kdg.backend.restaurant.domain.restaurant.Restaurant;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.restaurant.CreateRestaurantCommand;
@@ -49,9 +51,11 @@ public class RestaurantController {
 
 
     @PostMapping("/create-restaurant")
-    public ResponseEntity<RestaurantDto> createRestaurant(@RequestBody RestaurantDto restaurantDto) {
+    public ResponseEntity<RestaurantDto> createRestaurant(@RequestBody CreateRestaurantRequest restaurantDto) {
 
-        CreateRestaurantCommand command = new CreateRestaurantCommand(new Restaurant(
+        CreateRestaurantCommand command = new CreateRestaurantCommand(
+                restaurantDto.ownerId()
+                ,new Restaurant(
                 restaurantDto.name(),
                 restaurantDto.address(),
                 restaurantDto.email(),

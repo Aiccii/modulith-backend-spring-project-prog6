@@ -1,10 +1,12 @@
 package be.kdg.backend.restaurant.adapters.out.restaurant;
 
+import be.kdg.backend.restaurant.domain.owner.OwnerId;
 import be.kdg.backend.restaurant.domain.restaurant.CuisineType;
 import be.kdg.backend.restaurant.domain.restaurant.PriceRange;
 import jakarta.persistence.*;
 import lombok.Getter;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,7 +66,14 @@ public class RestaurantJpaEntity {
         this.preparationTimeInMinutes = preparationTimeInMinutes;
         this.openingHours = openingHours;
         priceRangeDate = LocalDateTime.now();
+
     }
+
+//    public RestaurantJpaEntity(UUID owner) {
+//        this();
+//        this.owner = owner;
+//    }
+
 
 
     public RestaurantJpaEntity(String name, AddressJpaEntity address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursJpaEntity openingHours) {
@@ -78,6 +87,18 @@ public class RestaurantJpaEntity {
         priceRangeDate = LocalDateTime.now();
     }
 
+    public RestaurantJpaEntity(UUID id, String name, AddressJpaEntity address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursJpaEntity openingHours, UUID owner, LocalDateTime priceRangeDate, PriceRange priceRange) {
+        this.id = id;
+        this.name = name;
+        this.address = address;
+        this.email = email;
+        this.imageUrl = imageUrl;
+        this.cuisineType = cuisineType;
+        this.preparationTimeInMinutes = preparationTimeInMinutes;
+        this.openingHours = openingHours;
+        this.priceRangeDate = priceRangeDate;
+        this.priceRange = priceRange;
+    }
 
     public UUID getId() {
         return id;

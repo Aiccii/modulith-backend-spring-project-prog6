@@ -20,6 +20,7 @@ public class OwnerJpaEntity {
     private String lastName;
     private String email;
     private String password;
+    private UUID restaurantId;
 
 
     public OwnerJpaEntity() {

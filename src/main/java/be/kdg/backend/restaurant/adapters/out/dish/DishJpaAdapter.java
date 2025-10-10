@@ -60,6 +60,7 @@ public class DishJpaAdapter implements CreateDishPort {
         entity.setPrice(dish.getPrice());
         entity.setImageUrl(dish.getImageUrl());
         entity.setDishVisibility(dish.getDishVisibility());
+        entity.setRestaurantId(dish.getRestaurantId().uuid());
         return entity;
     }
 

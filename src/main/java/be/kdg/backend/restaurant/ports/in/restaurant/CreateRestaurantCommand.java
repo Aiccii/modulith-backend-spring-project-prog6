@@ -1,9 +1,10 @@
 package be.kdg.backend.restaurant.ports.in.restaurant;
 
+import be.kdg.backend.restaurant.domain.owner.OwnerId;
 import be.kdg.backend.restaurant.domain.restaurant.Restaurant;
 import org.springframework.util.Assert;
 
-public record CreateRestaurantCommand(Restaurant restaurant) {
+public record CreateRestaurantCommand(OwnerId ownerId, Restaurant restaurant) {
 
     public CreateRestaurantCommand {
         Assert.notNull(restaurant, "Restaurant must not be null");

@@ -29,11 +29,11 @@ public class Owner {
     }
 
 
-    public Owner(String lastName, String email, String password, String firstName) {
-        this.lastName = lastName;
-        this.email = email;
-        this.password = password;
+    public Owner(String firstName, String lastName, String password, String email) {
         this.firstName = firstName;
+        this.lastName = lastName;
+        this.password = password;
+        this.email = email;
     }
 
     public OwnerId getId() {
@@ -58,5 +58,9 @@ public class Owner {
 
     public RestaurantId getRestaurantId() {
         return restaurantId;
+    }
+
+    public void setRestaurantId(RestaurantId restaurantId) {
+        this.restaurantId = restaurantId;
     }
 }
