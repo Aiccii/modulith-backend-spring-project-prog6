@@ -39,6 +39,9 @@ public class DraftDish {
         this.scheduledPublishAt = scheduledPublishAt;
     }
 
+
+
+
     public DraftDish(DraftDishId id, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
         this.id = id;
         this.restaurantId = restaurantId;
@@ -70,6 +73,19 @@ public class DraftDish {
     public DraftDish(DraftDishId draftDishId, DishId dishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
         this.id = draftDishId;
         this.baseDishId = dishId;
+        this.restaurantId = restaurantId;
+        this.name = name;
+        this.dishType = dishType;
+        this.foodTags = foodTags;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.dishVisibility = dishVisibility;
+    }
+
+
+    public DraftDish(DraftDishId draftDishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
+        this.id = draftDishId;
         this.restaurantId = restaurantId;
         this.name = name;
         this.dishType = dishType;

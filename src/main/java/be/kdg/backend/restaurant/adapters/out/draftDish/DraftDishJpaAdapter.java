@@ -88,7 +88,7 @@ public class DraftDishJpaAdapter implements CreateDraftDishPort, UpdateDraftDish
     private DraftDishJpaEntity mapToJpa(DraftDish draft) {
         DraftDishJpaEntity entity = new DraftDishJpaEntity();
         entity.setId(draft.getId() != null ? draft.getId().uuid() : UUID.randomUUID());
-        entity.setDishId(draft.getBaseDishId().uuid());
+        entity.setDishId(draft.getBaseDishId() != null ? draft.getBaseDishId().uuid() : null);
         entity.setName(draft.getName());
         entity.setDishType(draft.getDishType());
         entity.setFoodTags(draft.getFoodTags());

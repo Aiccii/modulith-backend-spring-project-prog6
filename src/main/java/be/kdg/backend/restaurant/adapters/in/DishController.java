@@ -4,7 +4,6 @@ import be.kdg.backend.restaurant.adapters.in.request.CreateDishRequest;
 import be.kdg.backend.restaurant.adapters.in.response.DishDto;
 import be.kdg.backend.restaurant.domain.dish.Dish;
 import be.kdg.backend.restaurant.domain.dish.DishId;
-import be.kdg.backend.restaurant.domain.dish.DraftDish;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.dish.*;
 import org.springframework.http.ResponseEntity;

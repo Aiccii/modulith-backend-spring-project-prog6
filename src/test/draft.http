@@ -1,0 +1,15 @@
+PUT http://localhost:8080/drafts/b8f3e1de-7b32-4b1a-9c32-5b64a44cf3e1/edit-draft
+Content-Type: application/json
+
+{
+  "restaurantId": {
+    "uuid": "6d87fb1e-9665-4bd2-9be3-2e9abcd9d2c6"
+  },
+  "name": "Aglio e olio",
+  "dishType": "MAIN",
+  "dishVisibility": "DRAFT",
+  "description": "Updated description: Rich tomato sauce with minced beef.",
+  "price": 15.00,
+  "imageUrl": "https://example.com/images/spaghetti-updated.jpg",
+  "published": false
+}

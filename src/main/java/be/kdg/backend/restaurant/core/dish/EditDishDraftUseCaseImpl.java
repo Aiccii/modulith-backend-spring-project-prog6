@@ -1,11 +1,8 @@
 package be.kdg.backend.restaurant.core.dish;
 
-import be.kdg.backend.restaurant.domain.dish.Dish;
 import be.kdg.backend.restaurant.domain.dish.DraftDish;
 import be.kdg.backend.restaurant.ports.in.dish.EditDishDraftCommand;
 import be.kdg.backend.restaurant.ports.in.dish.EditDishDraftUseCase;
-import be.kdg.backend.restaurant.ports.in.dish.UnPublishDishCommand;
-import be.kdg.backend.restaurant.ports.out.dish.LoadDishPort;
 import be.kdg.backend.restaurant.ports.out.dishDraft.LoadDraftDishPort;
 import be.kdg.backend.restaurant.ports.out.dishDraft.UpdateDraftDishPort;
 import lombok.extern.slf4j.Slf4j;
@@ -37,7 +34,8 @@ public class EditDishDraftUseCaseImpl implements EditDishDraftUseCase {
         if (draftDish.getRestaurantId().equals(command.restaurantId())) {
             updateDraftDishPort.update(new DraftDish(
                     command.draftDish().getId(),
-                    command.draftDish().getBaseDishId(),
+                    command.draftDish().getBaseDishId() != null
+                            ? command.draftDish().getBaseDishId() : null,
                     command.draftDish().getRestaurantId(),
                     command.draftDish().getName(),
                     command.draftDish().getDishType(),

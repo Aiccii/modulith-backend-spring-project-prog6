@@ -20,8 +20,8 @@ public class DraftDishJpaEntity {
     @GeneratedValue
     private UUID id;
 
-    @Column(nullable = false)
-    private UUID dishId; // links to the live dish
+    @Column(nullable = true)
+    private UUID dishId;
 
     private String name;
 
