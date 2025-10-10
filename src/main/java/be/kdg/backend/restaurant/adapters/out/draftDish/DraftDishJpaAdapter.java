@@ -1,9 +1,11 @@
 package be.kdg.backend.restaurant.adapters.out.draftDish;
 
+import be.kdg.backend.restaurant.adapters.out.owner.OwnerJpaEntity;
 import be.kdg.backend.restaurant.domain.dish.Dish;
 import be.kdg.backend.restaurant.domain.dish.DishId;
 import be.kdg.backend.restaurant.domain.dish.DraftDish;
 import be.kdg.backend.restaurant.domain.dish.DraftDishId;
+import be.kdg.backend.restaurant.domain.owner.Owner;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.out.dish.CreateDishPort;
 import be.kdg.backend.restaurant.ports.out.dish.DeleteDishPort;
@@ -98,6 +100,21 @@ public class DraftDishJpaAdapter implements CreateDraftDishPort, UpdateDraftDish
         entity.setDishVisibility(draft.getDishVisibility());
         entity.setRestaurantId(draft.getRestaurantId().uuid());
         entity.setPublished(draft.isPublished());
+        return entity;
+    }
+
+    private OwnerJpaEntity mapToJpa(Owner owner) {
+        OwnerJpaEntity entity = new OwnerJpaEntity();
+        entity.setId(owner.getId() != null ? owner.getId().uuid() : UUID.randomUUID());
+        entity.setFirstName(owner.getFirstName());
+        entity.setLastName(owner.getLastName());
+        entity.setEmail(owner.getEmail());
+        entity.setPassword(owner.getPassword());
+
+        System.out.println(entity.getRestaurantId());
+        if (owner.getRestaurantId() != null) {
+            entity.setRestaurantId(owner.getRestaurantId().uuid());
+        }
         return entity;
     }
 }

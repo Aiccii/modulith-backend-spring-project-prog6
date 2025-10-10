@@ -10,7 +10,7 @@ public record DraftDishId(UUID uuid) {
 
     // for testing
     public static DraftDishId create() {
-        return new DraftDishId(UUID.fromString("67300a22-5622-4797-ad49-62584f7892ac"));
+        return new DraftDishId(UUID.fromString("69999a22-5622-4797-ad49-62584f7892ac"));
     }
 
 //    public static DraftDishId create() {

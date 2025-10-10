@@ -4,5 +4,5 @@ import be.kdg.backend.restaurant.domain.dish.DraftDish;
 
 
 public interface EditDishDraftUseCase {
-    DraftDish editDraftDish(EditDishDraftCommand command);
+    DraftDish editDraftDish(EditDraftDishCommand command);
 }

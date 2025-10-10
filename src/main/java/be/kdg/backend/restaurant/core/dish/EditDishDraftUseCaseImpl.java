@@ -1,7 +1,7 @@
 package be.kdg.backend.restaurant.core.dish;
 
 import be.kdg.backend.restaurant.domain.dish.DraftDish;
-import be.kdg.backend.restaurant.ports.in.dish.EditDishDraftCommand;
+import be.kdg.backend.restaurant.ports.in.dish.EditDraftDishCommand;
 import be.kdg.backend.restaurant.ports.in.dish.EditDishDraftUseCase;
 import be.kdg.backend.restaurant.ports.out.dishDraft.LoadDraftDishPort;
 import be.kdg.backend.restaurant.ports.out.dishDraft.UpdateDraftDishPort;
@@ -27,7 +27,7 @@ public class EditDishDraftUseCaseImpl implements EditDishDraftUseCase {
      * @return
      */
     @Override
-    public DraftDish editDraftDish(EditDishDraftCommand command) {
+    public DraftDish editDraftDish(EditDraftDishCommand command) {
         DraftDish draftDish = loadDraftDishPort.loadById(command.draftDish().getId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 

@@ -17,10 +17,9 @@ import java.util.UUID;
 public class DraftDishJpaEntity {
 
     @Id
-    @GeneratedValue
     private UUID id;
 
-    @Column(nullable = true)
+    @Column
     private UUID dishId;
 
     private String name;
@@ -28,7 +27,7 @@ public class DraftDishJpaEntity {
     @Enumerated(EnumType.STRING)
     private DishType dishType;
 
-    @Embedded
+    @Enumerated(EnumType.STRING)
     private FoodTags foodTags;
 
     private String description;

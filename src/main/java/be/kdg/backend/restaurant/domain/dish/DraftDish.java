@@ -97,6 +97,44 @@ public class DraftDish {
     }
 
 
+    public DraftDish(RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl) {
+        this.restaurantId = restaurantId;
+        this.name = name;
+        this.dishType = dishType;
+        this.foodTags = foodTags;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.dishVisibility = DishVisibility.DRAFT;
+        this.createdAt = LocalDateTime.now();
+    }
+
+    public DraftDish(DishId baseDishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl) {
+        this.baseDishId = baseDishId;
+        this.restaurantId = restaurantId;
+        this.name = name;
+        this.dishType = dishType;
+        this.foodTags = foodTags;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.dishVisibility = DishVisibility.DRAFT;
+        this.createdAt = LocalDateTime.now();
+    }
+
+    public DraftDish(DraftDishId id, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl) {
+        this.id = id;
+        this.restaurantId = restaurantId;
+        this.name = name;
+        this.dishType = dishType;
+        this.foodTags = foodTags;
+        this.description = description;
+        this.price = price;
+        this.imageUrl = imageUrl;
+        this.dishVisibility = DishVisibility.DRAFT;
+        this.createdAt = LocalDateTime.now();
+    }
+
     public void markAsPublished() {
         this.published = true;
     }

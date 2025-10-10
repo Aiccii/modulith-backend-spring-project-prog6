@@ -5,9 +5,9 @@ import be.kdg.backend.restaurant.domain.dish.DraftDish;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import org.springframework.util.Assert;
 
-public record EditDishDraftCommand(RestaurantId restaurantId, DraftDish draftDish) {
+public record EditDraftDishCommand(RestaurantId restaurantId, DraftDish draftDish) {
 
-    public EditDishDraftCommand {
+    public EditDraftDishCommand {
         Assert.notNull(restaurantId, "restaurantId must not be null");
     }
 
