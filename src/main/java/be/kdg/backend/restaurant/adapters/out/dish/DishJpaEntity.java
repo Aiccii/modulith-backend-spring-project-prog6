@@ -27,13 +27,14 @@ public class DishJpaEntity {
     private String imageUrl;
     @Enumerated(EnumType.STRING)
     private DishVisibility dishVisibility;
+    private UUID restaurantId;
 
 
     public DishJpaEntity() {
     }
 
 
-    public DishJpaEntity(UUID id, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
+    public DishJpaEntity(UUID id, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, UUID restaurantId) {
         this.id = id;
         this.name = name;
         this.dishType = dishType;
@@ -42,10 +43,10 @@ public class DishJpaEntity {
         this.price = price;
         this.imageUrl = imageUrl;
         this.dishVisibility = dishVisibility;
+        this.restaurantId = restaurantId;
     }
 
-
-    public DishJpaEntity(String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
+    public DishJpaEntity(String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, UUID restaurantId) {
         this.name = name;
         this.dishType = dishType;
         this.foodTags = foodTags;
@@ -53,8 +54,6 @@ public class DishJpaEntity {
         this.price = price;
         this.imageUrl = imageUrl;
         this.dishVisibility = dishVisibility;
+        this.restaurantId = restaurantId;
     }
-
-
-
 }

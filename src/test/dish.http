@@ -4,6 +4,9 @@ Content-Type: application/json
 Accept: application/json
 
 {
+  "restaurantId": {
+    "uuid": "6365ce37-c323-4309-abb3-45abde5f3efa"
+  },
   "name": "Spaghetti Carbonara",
   "dishType": "MAIN",
   "foodTags": "LACTOSE",
@@ -12,3 +15,14 @@ Accept: application/json
   "imageUrl": "https://example.com/spaghetti.jpg",
   "dishVisibility": "PUBLISHED"
 }
+
+###
+
+POST http://localhost:8080/dishes/22d2968c-606f-4492-90c3-4df5b3216846/unpublish?restaurantId=6365ce37-c323-4309-abb3-45abde5f3efa
+Content-Type: application/json
+
+# 6365ce37-c323-4309-abb3-45abde5f3efa
+
+###
+POST http://localhost:8080/dishes/22d2968c-606f-4492-90c3-4df5b3216846/publish?restaurantId=6365ce37-c323-4309-abb3-45abde5f3efa
+Content-Type: application/json
