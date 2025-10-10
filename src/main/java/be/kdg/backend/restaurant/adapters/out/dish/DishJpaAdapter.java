@@ -4,15 +4,22 @@ import be.kdg.backend.restaurant.adapters.out.owner.OwnerJpaEntity;
 import be.kdg.backend.restaurant.domain.dish.Dish;
 import be.kdg.backend.restaurant.domain.dish.DishId;
 import be.kdg.backend.restaurant.domain.owner.Owner;
+import be.kdg.backend.restaurant.domain.owner.OwnerId;
+import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.out.dish.CreateDishPort;
+import be.kdg.backend.restaurant.ports.out.dish.DeleteDishPort;
+import be.kdg.backend.restaurant.ports.out.dish.LoadDishPort;
+import be.kdg.backend.restaurant.ports.out.dish.UpdateDishPort;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
 @Slf4j
-public class DishJpaAdapter implements CreateDishPort {
+public class DishJpaAdapter implements CreateDishPort, UpdateDishPort, LoadDishPort, DeleteDishPort {
 
 
     private final DishJpaRepository repository;
@@ -65,5 +72,64 @@ public class DishJpaAdapter implements CreateDishPort {
     }
 
 
+    /**
+     * @param dish
+     */
+    @Override
+    public void deleteDish(Dish dish) {
+        repository.deleteById(dish.getDishId().uuid());
+    }
 
+    /**
+     * @param id
+     * @return
+     */
+    @Override
+    public Optional<Dish> loadById(DishId id) {
+        return repository.findById(id.uuid()).map(
+                dishJpaEntity ->
+                new Dish(DishId.of(dishJpaEntity.getId()),
+                        dishJpaEntity.getName(),
+                        dishJpaEntity.getDishType(),
+                        dishJpaEntity.getFoodTags(),
+                        dishJpaEntity.getDescription(),
+                        dishJpaEntity.getPrice(),
+                        dishJpaEntity.getImageUrl(),
+                        dishJpaEntity.getDishVisibility(),
+                        RestaurantId.of(dishJpaEntity.getRestaurantId())
+                )
+        );
+    }
+
+    /**
+     * @return
+     */
+    @Override
+    public List<Dish> loadAll() {
+        return repository.findAll().stream().map(
+                dishJpaEntity ->
+                        new Dish(DishId.of(dishJpaEntity.getId()),
+                                dishJpaEntity.getName(),
+                                dishJpaEntity.getDishType(),
+                                dishJpaEntity.getFoodTags(),
+                                dishJpaEntity.getDescription(),
+                                dishJpaEntity.getPrice(),
+                                dishJpaEntity.getImageUrl(),
+                                dishJpaEntity.getDishVisibility(),
+                                RestaurantId.of(dishJpaEntity.getRestaurantId())
+        )).toList();
+    }
+
+    /**
+     * @param dish
+     * @return
+     */
+    @Override
+    public Dish update(Dish dish) {
+        DishJpaEntity entity = mapToJpa(dish);
+
+        DishJpaEntity jpaEntity = repository.save(entity);
+
+        return mapToDomain(jpaEntity);
+    }
 }
