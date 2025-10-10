@@ -4,6 +4,7 @@ import be.kdg.backend.restaurant.adapters.in.request.CreateDishRequest;
 import be.kdg.backend.restaurant.adapters.in.response.DishDto;
 import be.kdg.backend.restaurant.domain.dish.Dish;
 import be.kdg.backend.restaurant.domain.dish.DishId;
+import be.kdg.backend.restaurant.domain.dish.DraftDish;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.dish.*;
 import org.springframework.http.ResponseEntity;
@@ -18,12 +19,14 @@ public class DishController {
     private final PublishDishUseCase publishDishUseCase;
     private final UnPublishDishUseCase unPublishDishUseCase;
     private final MarkDishOutOfStockUseCase markDishOutOfStockUseCase;
+    private final EditDishDraftUseCase editDraftDishUseCase;
 
-    public DishController(CreateDishUseCase createDishUseCase, PublishDishUseCase publishDishUseCase, UnPublishDishUseCase unPublishDishUseCase, MarkDishOutOfStockUseCase markDishOutOfStockUseCase) {
+    public DishController(CreateDishUseCase createDishUseCase, PublishDishUseCase publishDishUseCase, UnPublishDishUseCase unPublishDishUseCase, MarkDishOutOfStockUseCase markDishOutOfStockUseCase, EditDishDraftUseCase editDraftDishUseCase) {
         this.createDishUseCase = createDishUseCase;
         this.publishDishUseCase = publishDishUseCase;
         this.unPublishDishUseCase = unPublishDishUseCase;
         this.markDishOutOfStockUseCase = markDishOutOfStockUseCase;
+        this.editDraftDishUseCase = editDraftDishUseCase;
     }
 
     @PostMapping("/create-dish")
