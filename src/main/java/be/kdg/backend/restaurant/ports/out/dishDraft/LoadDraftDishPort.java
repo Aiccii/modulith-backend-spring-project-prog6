@@ -5,6 +5,7 @@ import be.kdg.backend.restaurant.domain.dish.Dish;
 import be.kdg.backend.restaurant.domain.dish.DishId;
 import be.kdg.backend.restaurant.domain.dish.DraftDish;
 import be.kdg.backend.restaurant.domain.dish.DraftDishId;
+import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,4 +16,5 @@ public interface LoadDraftDishPort {
 
     List<DraftDish> loadAll();
 
+    List<DraftDish> loadAllByRestaurant(RestaurantId restaurantId);
 }

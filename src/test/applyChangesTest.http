@@ -1,0 +1,92 @@
+@restoId = 6d87fb1e-9665-4bd2-9be3-2e9abcd9d2c6
+
+
+### 1️⃣ Create Draft Dish 1
+POST http://localhost:8080/create-draft-dish
+Content-Type: application/json
+
+{
+  "name": "Draft Dish 1",
+  "dishType": "MAIN",
+  "foodTags": "VEGAN",
+  "description": "Delicious vegan dish",
+  "price": 10.5,
+  "imageUrl": "http://example.com/dish1.jpg",
+  "dishStatusActions": "PENDING_CHANGES",
+  "restaurantId": {
+     "uuid": "{{restoId}}"
+  }
+}
+
+### 2️⃣ Create Draft Dish 2
+POST http://localhost:8080/create-draft-dish
+Content-Type: application/json
+
+{
+  "name": "Draft Dish 2",
+  "dishType": "MAIN",
+  "foodTags": "GLUTEN",
+  "description": "Gluten-free pasta",
+  "price": 12.0,
+  "imageUrl": "http://example.com/dish2.jpg",
+  "dishStatusActions": "PENDING_CHANGES",
+  "restaurantId": {
+     "uuid": "{{restoId}}"
+  }
+}
+
+### 3️⃣ Create Draft Dish 3
+POST http://localhost:8080/create-draft-dish
+Content-Type: application/json
+
+{
+  "name": "Draft Dish 3",
+  "dishType": "STARTER",
+  "foodTags": "VEGAN",
+  "description": "Vegan starter",
+  "price": 8.0,
+  "imageUrl": "http://example.com/dish3.jpg",
+  "dishStatusActions": "PENDING_CHANGES",
+  "restaurantId": {
+     "uuid": "{{restoId}}"
+  }
+}
+
+### 4️⃣ Create Draft Dish 4
+POST http://localhost:8080/create-draft-dish
+Content-Type: application/json
+
+{
+  "name": "Draft Dish 4",
+  "dishType": "DESSERT",
+  "foodTags": "VEGAN",
+  "description": "Chocolate cake",
+  "price": 6.5,
+  "imageUrl": "http://example.com/dish4.jpg",
+  "dishStatusActions": "PENDING_CHANGES",
+  "restaurantId": {
+     "uuid": "{{restoId}}"
+  }
+}
+
+### 5️⃣ Create Draft Dish 5
+POST http://localhost:8080/create-draft-dish
+Content-Type: application/json
+
+{
+  "name": "Draft Dish 7",
+  "dishType": "STARTER",
+  "foodTags": "VEGAN",
+  "description": "Fresh juice",
+  "price": 4.5,
+  "imageUrl": "http://example.com/dish5.jpg",
+  "dishStatusActions": "PENDING_CHANGES",
+  "restaurantId": {
+     "uuid": "{{restoId}}"
+  }
+}
+
+### 6️⃣ Apply all pending drafts
+POST http://localhost:8080/apply-pending-changes?restaurantId={{restoId}}
+
+

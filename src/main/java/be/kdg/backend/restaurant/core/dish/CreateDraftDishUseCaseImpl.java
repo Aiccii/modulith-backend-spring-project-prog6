@@ -28,13 +28,15 @@ public class CreateDraftDishUseCaseImpl implements CreateDraftDishUseCase {
         log.info("Creating a draft dish {}", command);
 
         DraftDish draftDish = new DraftDish(
+                command.draftDish().getBaseDishId(),
                 command.draftDish().getRestaurantId(),
                 command.draftDish().getName(),
                 command.draftDish().getDishType(),
                 command.draftDish().getFoodTags(),
                 command.draftDish().getDescription(),
                 command.draftDish().getPrice(),
-                command.draftDish().getImageUrl()
+                command.draftDish().getImageUrl(),
+                command.draftDish().getDishStatusActions()
         );
 
         return this.createDraftDishPort.create(draftDish);

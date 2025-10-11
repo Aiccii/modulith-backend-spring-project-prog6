@@ -13,6 +13,7 @@ public class Dish {
     private String imageUrl;
     private DishVisibility dishVisibility;
     private RestaurantId restaurantId;
+    private DishStatusActions dishStatusActions;
 
 
     public Dish(DishId dishId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, RestaurantId restaurantId) {
@@ -74,6 +75,9 @@ public class Dish {
         this.dishVisibility = DishVisibility.OUT_OF_STOCK;
     }
 
+    public VisibilityDateChanger setPublishScheduled() {
+        return Schedule.nextVisibilityDateChanger(restaurantId, dishId, dishStatusActions);
+    }
 
     public Dish updateFromDraft(DraftDish draft) {
         this.name = draft.getName();
@@ -134,5 +138,10 @@ public class Dish {
     public RestaurantId getRestaurantId() {
         return restaurantId;
     }
+
+    public DishStatusActions getDishStatusActions() {
+        return dishStatusActions;
+    }
+
 
 }

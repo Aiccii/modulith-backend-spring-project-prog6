@@ -6,11 +6,12 @@ import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 public record CreateDraftDishRequest(
         DishId baseDishId,
         RestaurantId restaurantId,
-                                     String name,
-                                     DishType dishType,
-                                     FoodTags foodTags,
-                                     String description,
-                                     float price,
-                                     String imageUrl
+        String name,
+        DishType dishType,
+        FoodTags foodTags,
+        String description,
+        float price,
+        String imageUrl,
+        DishStatusActions dishStatusActions
 ) {
 }

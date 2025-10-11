@@ -1,9 +1,6 @@
 package be.kdg.backend.restaurant.adapters.out.draftDish;
 
-import be.kdg.backend.restaurant.domain.dish.DishType;
-import be.kdg.backend.restaurant.domain.dish.DishVisibility;
-import be.kdg.backend.restaurant.domain.dish.DraftDish;
-import be.kdg.backend.restaurant.domain.dish.FoodTags;
+import be.kdg.backend.restaurant.domain.dish.*;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -42,6 +39,9 @@ public class DraftDishJpaEntity {
     private boolean published = false;
 
     private UUID restaurantId;
+
+    @Enumerated(EnumType.STRING)
+    private DishStatusActions dishStatusActions;
 
 
     public DraftDishJpaEntity() {}

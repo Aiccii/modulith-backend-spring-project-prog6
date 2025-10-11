@@ -38,7 +38,8 @@ public class DraftDishController {
                         request.foodTags(),
                         request.description(),
                         request.price(),
-                        request.imageUrl()
+                        request.imageUrl(),
+                        request.dishStatusActions()
                 )
         );
 

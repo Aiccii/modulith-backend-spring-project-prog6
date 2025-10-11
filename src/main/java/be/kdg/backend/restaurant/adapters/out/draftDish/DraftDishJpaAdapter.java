@@ -68,6 +68,15 @@ public class DraftDishJpaAdapter implements CreateDraftDishPort, UpdateDraftDish
                 .toList();
     }
 
+    /**
+     * @param restaurantId
+     * @return
+     */
+    @Override
+    public List<DraftDish> loadAllByRestaurant(RestaurantId restaurantId) {
+        return repository.findAllByRestaurantId(restaurantId.uuid()).stream().map(this::mapToDomain).toList();
+    }
+
 
     private DraftDish mapToDomain(DraftDishJpaEntity entity) {
         DraftDish draft = new DraftDish(
@@ -80,7 +89,8 @@ public class DraftDishJpaAdapter implements CreateDraftDishPort, UpdateDraftDish
                 entity.getDescription(),
                 entity.getPrice(),
                 entity.getImageUrl(),
-                entity.getDishVisibility()
+                entity.getDishVisibility(),
+                entity.getDishStatusActions()
         );
         draft.setPublished(entity.isPublished());
         return draft;
@@ -100,6 +110,7 @@ public class DraftDishJpaAdapter implements CreateDraftDishPort, UpdateDraftDish
         entity.setDishVisibility(draft.getDishVisibility());
         entity.setRestaurantId(draft.getRestaurantId().uuid());
         entity.setPublished(draft.isPublished());
+        entity.setDishStatusActions(draft.getDishStatusActions());
         return entity;
     }
 

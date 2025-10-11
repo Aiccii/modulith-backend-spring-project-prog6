@@ -13,7 +13,8 @@ public record DraftDishDto(
         String imageUrl,
         DishVisibility dishVisibility,
         RestaurantId restaurantId,
-        boolean published
+        boolean published,
+        DishStatusActions draftDishStatusActions
 ) {
     public static DraftDishDto fromDomain(DraftDish draftDish) {
         return new DraftDishDto(
@@ -26,7 +27,8 @@ public record DraftDishDto(
                 draftDish.getImageUrl(),
                 draftDish.getDishVisibility(),
                 draftDish.getRestaurantId(),
-                draftDish.isPublished()
+                draftDish.isPublished(),
+                draftDish.getDishStatusActions()
         );
     }
 }

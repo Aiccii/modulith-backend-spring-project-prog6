@@ -40,6 +40,7 @@ public class PublishDishUseCaseImpl implements PublishDishUseCase {
     @Override
     public Dish publishDish(PublishDishCommand publishDishCommand) {
 
+
         Dish dish = loadDishPort.loadById(publishDishCommand
                 .dishId()).orElseThrow(() -> new IllegalArgumentException("Dish not found"));
 

@@ -59,7 +59,7 @@ public class DishJpaAdapter implements CreateDishPort, UpdateDishPort, LoadDishP
 
     private DishJpaEntity mapToJpa(Dish dish) {
         DishJpaEntity entity = new DishJpaEntity();
-        entity.setId(dish.getDishId() != null ? dish.getDishId().uuid() : UUID.randomUUID());
+        entity.setId(dish.getDishId().uuid() != null ? dish.getDishId().uuid() : DishId.create().uuid());
         entity.setName(dish.getName());
         entity.setDishType(dish.getDishType());
         entity.setFoodTags(dish.getFoodTags());
@@ -118,6 +118,15 @@ public class DishJpaAdapter implements CreateDishPort, UpdateDishPort, LoadDishP
                                 dishJpaEntity.getDishVisibility(),
                                 RestaurantId.of(dishJpaEntity.getRestaurantId())
         )).toList();
+    }
+
+    /**
+     * @param restaurantId
+     * @return
+     */
+    @Override
+    public List<Dish> loadAllByRestaurant(RestaurantId restaurantId) {
+        return repository.findAllByRestaurantId(restaurantId.uuid());
     }
 
     /**

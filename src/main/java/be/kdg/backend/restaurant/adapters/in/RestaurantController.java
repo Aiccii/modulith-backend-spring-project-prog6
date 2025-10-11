@@ -5,17 +5,17 @@ import be.kdg.backend.restaurant.adapters.in.response.RestaurantDto;
 import be.kdg.backend.restaurant.domain.owner.OwnerId;
 import be.kdg.backend.restaurant.domain.restaurant.Restaurant;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
+import be.kdg.backend.restaurant.ports.in.dish.ApplyAllPendingChangesCommand;
+import be.kdg.backend.restaurant.ports.in.dish.ApplyAllPendingChangesUseCase;
 import be.kdg.backend.restaurant.ports.in.restaurant.CreateRestaurantCommand;
 import be.kdg.backend.restaurant.ports.in.restaurant.CreateRestaurantUseCase;
 import be.kdg.backend.restaurant.ports.in.restaurant.FindAllRestaurantsUseCase;
 import be.kdg.backend.restaurant.ports.out.restaurant.LoadRestaurantsPort;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 public class RestaurantController {
@@ -24,12 +24,14 @@ public class RestaurantController {
     private final FindAllRestaurantsUseCase findAllRestaurantsUseCase;
     private final CreateRestaurantUseCase createRestaurantUseCase;
     private final LoadRestaurantsPort loadRestaurantsPort;
+    private final ApplyAllPendingChangesUseCase applyAllPendingChangesUseCase;
 
 
-    public RestaurantController(FindAllRestaurantsUseCase findAllRestaurantsUseCase, CreateRestaurantUseCase createRestaurantUseCase, LoadRestaurantsPort loadRestaurantsPort) {
+    public RestaurantController(FindAllRestaurantsUseCase findAllRestaurantsUseCase, CreateRestaurantUseCase createRestaurantUseCase, LoadRestaurantsPort loadRestaurantsPort, ApplyAllPendingChangesUseCase applyAllPendingChangesUseCase) {
         this.findAllRestaurantsUseCase = findAllRestaurantsUseCase;
         this.createRestaurantUseCase = createRestaurantUseCase;
         this.loadRestaurantsPort = loadRestaurantsPort;
+        this.applyAllPendingChangesUseCase = applyAllPendingChangesUseCase;
     }
 
 
@@ -70,6 +72,19 @@ public class RestaurantController {
         RestaurantDto response = RestaurantDto.fromDomain(createdRestaurant);
         return ResponseEntity.ok(response);
     }
+
+
+    @PostMapping("/apply-pending-changes")
+    public ResponseEntity<Void> applyAllPendingChanges(@RequestParam UUID restaurantId) {
+        ApplyAllPendingChangesCommand command = new ApplyAllPendingChangesCommand(RestaurantId.of(restaurantId));
+        try {
+            applyAllPendingChangesUseCase.applyAllPendingChanges(command);
+            return ResponseEntity.ok().build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(null);
+        }
+    }
+
 
 
 
