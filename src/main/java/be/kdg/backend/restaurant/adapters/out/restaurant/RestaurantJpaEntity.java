@@ -38,8 +38,15 @@ public class RestaurantJpaEntity {
     @Column
     private Integer preparationTimeInMinutes;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private OpeningHoursJpaEntity openingHours;
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "restaurant_id")
+    private List<OpeningHoursJpaEntity> openingHours = new ArrayList<>();
+
+    @Column(name = "manually_open")
+    private boolean manuallyOpen = false;
+
+    @Column(name = "manual_override_active")
+    private boolean manualOverrideActive = false;
 
     @Column(name = "price_range_date", nullable = false)
     private LocalDateTime priceRangeDate;
@@ -56,7 +63,7 @@ public class RestaurantJpaEntity {
     }
 
 
-    public RestaurantJpaEntity(UUID id, String name, AddressJpaEntity address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursJpaEntity openingHours) {
+    public RestaurantJpaEntity(UUID id, String name, AddressJpaEntity address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, List<OpeningHoursJpaEntity> openingHours) {
         this.id = id;
         this.name = name;
         this.address = address;
@@ -64,9 +71,24 @@ public class RestaurantJpaEntity {
         this.imageUrl = imageUrl;
         this.cuisineType = cuisineType;
         this.preparationTimeInMinutes = preparationTimeInMinutes;
-        this.openingHours = openingHours;
+        this.openingHours = openingHours != null ? openingHours : new ArrayList<>();
+        this.manuallyOpen = false;
+        this.manualOverrideActive = false;
         priceRangeDate = LocalDateTime.now();
+    }
 
+    public RestaurantJpaEntity(UUID id, String name, AddressJpaEntity address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, List<OpeningHoursJpaEntity> openingHours, boolean manuallyOpen, boolean manualOverrideActive) {
+        this.id = id;
+        this.name = name;
+        this.address = address;
+        this.email = email;
+        this.imageUrl = imageUrl;
+        this.cuisineType = cuisineType;
+        this.preparationTimeInMinutes = preparationTimeInMinutes;
+        this.openingHours = openingHours != null ? openingHours : new ArrayList<>();
+        this.manuallyOpen = manuallyOpen;
+        this.manualOverrideActive = manualOverrideActive;
+        priceRangeDate = LocalDateTime.now();
     }
 
 //    public RestaurantJpaEntity(UUID owner) {
@@ -76,18 +98,20 @@ public class RestaurantJpaEntity {
 
 
 
-    public RestaurantJpaEntity(String name, AddressJpaEntity address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursJpaEntity openingHours) {
+    public RestaurantJpaEntity(String name, AddressJpaEntity address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, List<OpeningHoursJpaEntity> openingHours) {
         this.name = name;
         this.address = address;
         this.email = email;
         this.imageUrl = imageUrl;
         this.cuisineType = cuisineType;
         this.preparationTimeInMinutes = preparationTimeInMinutes;
-        this.openingHours = openingHours;
+        this.openingHours = openingHours != null ? openingHours : new ArrayList<>();
+        this.manuallyOpen = false;
+        this.manualOverrideActive = false;
         priceRangeDate = LocalDateTime.now();
     }
 
-    public RestaurantJpaEntity(UUID id, String name, AddressJpaEntity address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursJpaEntity openingHours, UUID owner, LocalDateTime priceRangeDate, PriceRange priceRange) {
+    public RestaurantJpaEntity(UUID id, String name, AddressJpaEntity address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, List<OpeningHoursJpaEntity> openingHours, UUID owner, LocalDateTime priceRangeDate, PriceRange priceRange) {
         this.id = id;
         this.name = name;
         this.address = address;
@@ -95,7 +119,9 @@ public class RestaurantJpaEntity {
         this.imageUrl = imageUrl;
         this.cuisineType = cuisineType;
         this.preparationTimeInMinutes = preparationTimeInMinutes;
-        this.openingHours = openingHours;
+        this.openingHours = openingHours != null ? openingHours : new ArrayList<>();
+        this.manuallyOpen = false;
+        this.manualOverrideActive = false;
         this.priceRangeDate = priceRangeDate;
         this.priceRange = priceRange;
     }
@@ -128,8 +154,28 @@ public class RestaurantJpaEntity {
         return preparationTimeInMinutes;
     }
 
-    public OpeningHoursJpaEntity getOpeningHours() {
+    public List<OpeningHoursJpaEntity> getOpeningHours() {
         return openingHours;
+    }
+
+    public void setOpeningHours(List<OpeningHoursJpaEntity> openingHours) {
+        this.openingHours = openingHours;
+    }
+
+    public boolean isManuallyOpen() {
+        return manuallyOpen;
+    }
+
+    public void setManuallyOpen(boolean manuallyOpen) {
+        this.manuallyOpen = manuallyOpen;
+    }
+
+    public boolean isManualOverrideActive() {
+        return manualOverrideActive;
+    }
+
+    public void setManualOverrideActive(boolean manualOverrideActive) {
+        this.manualOverrideActive = manualOverrideActive;
     }
 
     public LocalDateTime getPriceRangeDate() {

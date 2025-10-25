@@ -1,0 +1,55 @@
+### RabbitMQ Order Flow - Complete Test Guide
+### This file tests the complete order flow with RabbitMQ message publishing
+
+### Prerequisites:
+### 1. Docker services running: docker compose up -d
+### 2. Spring Boot app running: ./mvnw spring-boot:run
+### 3. Delivery service running (should auto-start with docker compose)
+### 4. RabbitMQ Management UI: http://localhost:15672 (user/password)
+
+### Step 1: Create an order first (you need an actual order to test)
+### Note: Replace the orderId below with a real order ID from your database
+### You can create orders through your order creation endpoint or check existing ones
+
+### Step 2: Accept the Order
+### This triggers OrderAcceptedEvent -> RabbitMQ (restaurant.{restaurantId}.order.accepted)
+### The delivery service listens for this and starts processing
+POST http://localhost:8080/api/orders/550e8400-e29b-41d4-a716-446655440000/accept
+Content-Type: application/json
+
+###
+
+### Step 3: Mark Order as Ready
+### This triggers OrderReadyEvent -> RabbitMQ (restaurant.{restaurantId}.order.ready)
+### The delivery service listens for this and dispatches a courier
+POST http://localhost:8080/api/orders/550e8400-e29b-41d4-a716-446655440000/ready
+Content-Type: application/json
+
+###
+
+### Verification:
+### 1. Check RabbitMQ Management UI: http://localhost:15672
+###    - Go to "Queues" tab
+###    - Check "order.accepted" queue - should show message was delivered
+###    - Check "order.ready" queue - should show message was delivered
+###
+### 2. Check delivery service logs:
+###    docker logs kdg-delivery_service-1 --tail 50
+###
+### 3. Check your Spring Boot app logs for:
+###    - "Publishing OrderAcceptedEvent"
+###    - "Publishing OrderReadyEvent"
+###
+### 4. Expected flow:
+###    Order (PENDING) -> Accept -> Order (ACCEPTED) -> Ready -> Order (READY)
+###    Each transition publishes an event to RabbitMQ
+
+### Alternative: Test with rejection
+POST http://localhost:8080/api/orders/550e8400-e29b-41d4-a716-446655440001/reject
+Content-Type: application/json
+
+{
+  "rejectionReason": "Out of ingredients"
+}
+
+###

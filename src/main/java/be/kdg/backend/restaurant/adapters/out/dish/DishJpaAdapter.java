@@ -59,7 +59,10 @@ public class DishJpaAdapter implements CreateDishPort, UpdateDishPort, LoadDishP
 
     private DishJpaEntity mapToJpa(Dish dish) {
         DishJpaEntity entity = new DishJpaEntity();
-        entity.setId(dish.getDishId().uuid() != null ? dish.getDishId().uuid() : DishId.create().uuid());
+        UUID id = (dish.getDishId() != null && dish.getDishId().uuid() != null)
+                ? dish.getDishId().uuid()
+                : DishId.create().uuid();
+        entity.setId(id);
         entity.setName(dish.getName());
         entity.setDishType(dish.getDishType());
         entity.setFoodTags(dish.getFoodTags());

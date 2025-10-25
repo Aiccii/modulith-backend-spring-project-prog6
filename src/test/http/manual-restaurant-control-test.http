@@ -1,0 +1,14 @@
+### Get restaurant status
+GET http://localhost:8080/restaurants/{{restaurantId}}/status
+
+### Manually open restaurant (override scheduled hours)
+POST http://localhost:8080/restaurants/{{restaurantId}}/manually-open
+
+### Manually close restaurant (override scheduled hours)
+POST http://localhost:8080/restaurants/{{restaurantId}}/manually-close
+
+### Clear manual override (return to scheduled hours)
+POST http://localhost:8080/restaurants/{{restaurantId}}/clear-manual-override
+
+### Get all restaurants (includes isOpen and manualOverrideActive)
+GET http://localhost:8080/restaurants

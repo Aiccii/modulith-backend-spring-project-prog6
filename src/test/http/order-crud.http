@@ -1,0 +1,84 @@
+### Order CRUD Operations Test File
+### Complete lifecycle: Create -> Accept -> Ready -> Delete
+
+### Variables (update these with your actual IDs)
+@restaurantId = 6d87fb1e-9665-4bd2-9be3-2e9abcd9d2c6
+@customerId = 817bdfd1-4817-4791-9333-5cff6f2c93e4
+@orderId = 022df0d8-c64a-4852-9d65-c0775f93fc1f
+
+###
+
+### Step 1: Create a new order
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "restaurantId": "{{restaurantId}}",
+  "customerId": "{{customerId}}"
+}
+
+> {%
+    client.test("Order created successfully", function() {
+        client.assert(response.status === 201, "Response status is 201");
+        client.global.set("orderId", response.body.orderId);
+    });
+%}
+
+###
+
+### Step 2: Accept the order (triggers OrderAcceptedEvent -> RabbitMQ)
+POST http://localhost:8080/api/orders/{{orderId}}/accept
+Content-Type: application/json
+
+###
+
+### Step 3: Mark order as ready (triggers OrderReadyEvent -> RabbitMQ)
+POST http://localhost:8080/api/orders/{{orderId}}/ready
+Content-Type: application/json
+
+###
+
+### Step 4: Delete the order
+DELETE http://localhost:8080/api/orders/{{orderId}}
+
+###
+
+### Example with hardcoded UUIDs:
+
+### Create Order
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "restaurantId": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+  "customerId": "b2c3d4e5-f6a7-5b6c-9d0e-1f2a3b4c5d6e"
+}
+
+###
+
+### Accept Order (use orderId from create response)
+POST http://localhost:8080/api/orders/PASTE-ORDER-ID-HERE/accept
+Content-Type: application/json
+
+###
+
+### Mark Order Ready
+POST http://localhost:8080/api/orders/PASTE-ORDER-ID-HERE/ready
+Content-Type: application/json
+
+###
+
+### Delete Order
+DELETE http://localhost:8080/api/orders/PASTE-ORDER-ID-HERE
+
+###
+
+### Reject Order (alternative to accept)
+POST http://localhost:8080/api/orders/PASTE-ORDER-ID-HERE/reject
+Content-Type: application/json
+
+{
+  "rejectionReason": "Ingredients not available"
+}
+
+###

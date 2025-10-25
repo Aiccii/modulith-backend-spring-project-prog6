@@ -1,8 +1,15 @@
 package be.kdg.backend.restaurant.ports.in.dish;
 
-public record ScheduleVisibilityChangeCommand() {
+import be.kdg.backend.restaurant.domain.dish.DishId;
+import be.kdg.backend.restaurant.domain.dish.DishStatusActions;
+import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 
-    // this should have somethings to check the following
-    // if visible dishes are less than 10
+import java.time.LocalDateTime;
 
+public record ScheduleVisibilityChangeCommand(
+        RestaurantId restaurantId,
+        DishId dishId,
+        DishStatusActions action,
+        LocalDateTime scheduledDate
+) {
 }

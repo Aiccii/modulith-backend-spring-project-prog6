@@ -1,4 +1,9 @@
 package be.kdg.backend.orders.domain;
 
-public record CustomerId() {
+import java.util.UUID;
+
+public record CustomerId(UUID id) {
+    public CustomerId() {
+        this(UUID.randomUUID());
+    }
 }

@@ -57,7 +57,7 @@ public class CreateRestaurantUseCaseImpl implements CreateRestaurantUseCase {
                 command.restaurant().getImageUrl(),
                 command.restaurant().getCuisineType(),
                 command.restaurant().getPreparationTimeInMinutes(),
-                command.restaurant().getOpeningHours()
+                command.restaurant().getOpeningHoursSchedule()
         );
 
         Owner owner = loadOwnerPort.loadById(command.ownerId())

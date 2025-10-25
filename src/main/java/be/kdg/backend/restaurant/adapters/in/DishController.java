@@ -1,14 +1,17 @@
 package be.kdg.backend.restaurant.adapters.in;
 
 import be.kdg.backend.restaurant.adapters.in.request.CreateDishRequest;
+import be.kdg.backend.restaurant.adapters.in.request.ScheduleVisibilityChangeRequest;
 import be.kdg.backend.restaurant.adapters.in.response.DishDto;
 import be.kdg.backend.restaurant.domain.dish.Dish;
 import be.kdg.backend.restaurant.domain.dish.DishId;
+import be.kdg.backend.restaurant.domain.dish.VisibilityDateChanger;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.dish.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -19,13 +22,21 @@ public class DishController {
     private final UnPublishDishUseCase unPublishDishUseCase;
     private final MarkDishOutOfStockUseCase markDishOutOfStockUseCase;
     private final EditDishDraftUseCase editDraftDishUseCase;
+    private final ScheduleVisibilityChangeUseCase scheduleVisibilityChangeUseCase;
 
-    public DishController(CreateDishUseCase createDishUseCase, PublishDishUseCase publishDishUseCase, UnPublishDishUseCase unPublishDishUseCase, MarkDishOutOfStockUseCase markDishOutOfStockUseCase, EditDishDraftUseCase editDraftDishUseCase) {
+    public DishController(
+            CreateDishUseCase createDishUseCase,
+            PublishDishUseCase publishDishUseCase,
+            UnPublishDishUseCase unPublishDishUseCase,
+            MarkDishOutOfStockUseCase markDishOutOfStockUseCase,
+            EditDishDraftUseCase editDraftDishUseCase,
+            ScheduleVisibilityChangeUseCase scheduleVisibilityChangeUseCase) {
         this.createDishUseCase = createDishUseCase;
         this.publishDishUseCase = publishDishUseCase;
         this.unPublishDishUseCase = unPublishDishUseCase;
         this.markDishOutOfStockUseCase = markDishOutOfStockUseCase;
         this.editDraftDishUseCase = editDraftDishUseCase;
+        this.scheduleVisibilityChangeUseCase = scheduleVisibilityChangeUseCase;
     }
 
     @PostMapping("/create-dish")
@@ -82,13 +93,25 @@ public class DishController {
         return ResponseEntity.ok(DishDto.fromDomain(dish));
     }
 
+    @PostMapping("/dishes/schedule-visibility-change")
+    public ResponseEntity<Map<String, Object>> scheduleVisibilityChange(
+            @RequestBody ScheduleVisibilityChangeRequest request) {
 
+        ScheduleVisibilityChangeCommand command = new ScheduleVisibilityChangeCommand(
+                RestaurantId.of(request.restaurantId()),
+                new DishId(request.dishId()),
+                request.action(),
+                request.scheduledDate()
+        );
 
+        VisibilityDateChanger scheduled = scheduleVisibilityChangeUseCase.scheduleChange(command);
 
-
-
-
-
-
-
+        return ResponseEntity.ok(Map.of(
+                "id", scheduled.getId(),
+                "dishId", scheduled.getDishId().uuid(),
+                "action", scheduled.getDishStatusActions(),
+                "scheduledDate", scheduled.getDate(),
+                "message", "Visibility change scheduled successfully"
+        ));
+    }
 }

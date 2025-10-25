@@ -3,7 +3,7 @@ package be.kdg.backend.restaurant.adapters.in.request;
 import be.kdg.backend.restaurant.domain.owner.OwnerId;
 import be.kdg.backend.restaurant.domain.restaurant.Address;
 import be.kdg.backend.restaurant.domain.restaurant.CuisineType;
-import be.kdg.backend.restaurant.domain.restaurant.OpeningHours;
+import be.kdg.backend.restaurant.domain.restaurant.OpeningHoursSchedule;
 
 public record CreateRestaurantRequest(OwnerId ownerId,
                                       String name,
@@ -12,5 +12,5 @@ public record CreateRestaurantRequest(OwnerId ownerId,
                                       String imageUrl,
                                       CuisineType cuisineType,
                                       Integer preparationTimeInMinutes,
-                                      OpeningHours openingHours) {
+                                      OpeningHoursSchedule openingHoursSchedule) {
 }

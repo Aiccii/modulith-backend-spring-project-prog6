@@ -1,0 +1,148 @@
+### Customer CRUD Operations Test File
+### Complete lifecycle: Create -> Update -> Delete
+
+### Variables
+@customerId =
+
+###
+
+### Step 1: Create a REGISTERED customer (with password)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@example.com",
+  "password": "securePassword123",
+  "streetName": "Main Street",
+  "houseNumber": "42",
+  "postalCode": "2000",
+  "city": "Antwerp",
+  "country": "Belgium",
+  "customerType": "REGISTERED"
+}
+
+> {%
+    client.test("Customer created successfully", function() {
+        client.assert(response.status === 201, "Response status is 201");
+        client.global.set("customerId", response.body.customerId);
+    });
+%}
+
+###
+
+### Step 2: Create a GUEST customer (without password)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "email": "jane.smith@example.com",
+  "password": null,
+  "streetName": "Oak Avenue",
+  "houseNumber": "15",
+  "postalCode": "2018",
+  "city": "Antwerp",
+  "country": "Belgium",
+  "customerType": "GUEST"
+}
+
+###
+
+### Step 3: Update customer profile
+PUT http://localhost:8080/api/customers/{{customerId}}
+Content-Type: application/json
+
+{
+  "firstName": "John Updated",
+  "lastName": "Doe Updated",
+  "email": "john.updated@example.com",
+  "password": "newSecurePassword456",
+  "streetName": "New Street",
+  "houseNumber": "100",
+  "postalCode": "2100",
+  "city": "Brussels",
+  "country": "Belgium"
+}
+
+###
+
+### Step 4: Update only profile (no address change)
+PUT http://localhost:8080/api/customers/{{customerId}}
+Content-Type: application/json
+
+{
+  "firstName": "John Final",
+  "lastName": "Doe Final",
+  "email": "john.final@example.com"
+}
+
+###
+
+### Step 5: Delete customer
+DELETE http://localhost:8080/api/customers/{{customerId}}
+
+###
+
+### Example with hardcoded UUIDs:
+
+### Create Registered Customer
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "email": "alice.johnson@example.com",
+  "password": "myPassword789",
+  "streetName": "Elm Street",
+  "houseNumber": "7",
+  "postalCode": "3000",
+  "city": "Leuven",
+  "country": "Belgium",
+  "customerType": "REGISTERED"
+}
+
+###
+
+### Create Guest Customer
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Bob",
+  "lastName": "Williams",
+  "email": "bob.guest@example.com",
+  "streetName": "Pine Road",
+  "houseNumber": "23",
+  "postalCode": "9000",
+  "city": "Ghent",
+  "country": "Belgium",
+  "customerType": "GUEST"
+}
+
+###
+
+### Update Customer (use customerId from create response)
+PUT http://localhost:8080/api/customers/PASTE-CUSTOMER-ID-HERE
+Content-Type: application/json
+
+{
+  "firstName": "Updated",
+  "lastName": "Name",
+  "email": "updated.email@example.com",
+  "streetName": "Updated Street",
+  "houseNumber": "99",
+  "postalCode": "2000",
+  "city": "Antwerp",
+  "country": "Belgium"
+}
+
+###
+
+### Delete Customer
+DELETE http://localhost:8080/api/customers/PASTE-CUSTOMER-ID-HERE
+
+###

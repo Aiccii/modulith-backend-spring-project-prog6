@@ -2,7 +2,7 @@ package be.kdg.backend.restaurant.adapters.in.response;
 
 import be.kdg.backend.restaurant.domain.restaurant.Address;
 import be.kdg.backend.restaurant.domain.restaurant.CuisineType;
-import be.kdg.backend.restaurant.domain.restaurant.OpeningHours;
+import be.kdg.backend.restaurant.domain.restaurant.OpeningHoursSchedule;
 import be.kdg.backend.restaurant.domain.restaurant.Restaurant;
 
 public record RestaurantDto(
@@ -12,7 +12,9 @@ public record RestaurantDto(
         String imageUrl,
         CuisineType cuisineType,
         Integer preparationTimeInMinutes,
-        OpeningHours openingHours
+        OpeningHoursSchedule openingHoursSchedule,
+        boolean isOpen,
+        boolean manualOverrideActive
 ) {
 
     public static RestaurantDto fromDomain(Restaurant restaurant) {
@@ -23,7 +25,9 @@ public record RestaurantDto(
                 restaurant.getImageUrl(),
                 restaurant.getCuisineType(),
                 restaurant.getPreparationTimeInMinutes(),
-                restaurant.getOpeningHours()
+                restaurant.getOpeningHoursSchedule(),
+                restaurant.isOpen(),
+                restaurant.isManualOverrideActive()
         );
     }
 
