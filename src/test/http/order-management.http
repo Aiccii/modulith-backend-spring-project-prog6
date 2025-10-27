@@ -1,9 +1,9 @@
 ### Accept Order
-POST http://localhost:8080/api/orders/{{orderId}}/accept
+POST http://localhost:8080/orders/{{orderId}}/accept
 Content-Type: application/json
 
 ### Reject Order
-POST http://localhost:8080/api/orders/{{orderId}}/reject
+POST http://localhost:8080/orders/{{orderId}}/reject
 Content-Type: application/json
 
 {
@@ -11,11 +11,11 @@ Content-Type: application/json
 }
 
 ### Example: Accept a specific order
-POST http://localhost:8080/api/orders/550e8400-e29b-41d4-a716-446655440000/accept
+POST http://localhost:8080/orders/550e8400-e29b-41d4-a716-446655440000/accept
 Content-Type: application/json
 
 ### Example: Reject a specific order with reason
-POST http://localhost:8080/api/orders/550e8400-e29b-41d4-a716-446655440001/reject
+POST http://localhost:8080/orders/550e8400-e29b-41d4-a716-446655440001/reject
 Content-Type: application/json
 
 {
@@ -23,7 +23,7 @@ Content-Type: application/json
 }
 
 ### Example: Reject order - too late (must close soon)
-POST http://localhost:8080/api/orders/550e8400-e29b-41d4-a716-446655440002/reject
+POST http://localhost:8080/orders/550e8400-e29b-41d4-a716-446655440002/reject
 Content-Type: application/json
 
 {
@@ -31,9 +31,9 @@ Content-Type: application/json
 }
 
 ### Mark Order as Ready (triggers OrderReadyEvent -> RabbitMQ -> Delivery Service)
-POST http://localhost:8080/api/orders/{{orderId}}/ready
+POST http://localhost:8080/orders/{{orderId}}/ready
 Content-Type: application/json
 
 ### Example: Mark specific order ready for pickup
-POST http://localhost:8080/api/orders/550e8400-e29b-41d4-a716-446655440000/ready
+POST http://localhost:8080/orders/550e8400-e29b-41d4-a716-446655440000/ready
 Content-Type: application/json

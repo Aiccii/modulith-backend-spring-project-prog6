@@ -9,7 +9,7 @@
 ###
 
 ### Step 1: Create a new order
-POST http://localhost:8080/api/orders
+POST http://localhost:8080/orders
 Content-Type: application/json
 
 {
@@ -27,26 +27,26 @@ Content-Type: application/json
 ###
 
 ### Step 2: Accept the order (triggers OrderAcceptedEvent -> RabbitMQ)
-POST http://localhost:8080/api/orders/{{orderId}}/accept
+POST http://localhost:8080/orders/{{orderId}}/accept
 Content-Type: application/json
 
 ###
 
 ### Step 3: Mark order as ready (triggers OrderReadyEvent -> RabbitMQ)
-POST http://localhost:8080/api/orders/{{orderId}}/ready
+POST http://localhost:8080/orders/{{orderId}}/ready
 Content-Type: application/json
 
 ###
 
 ### Step 4: Delete the order
-DELETE http://localhost:8080/api/orders/{{orderId}}
+DELETE http://localhost:8080/orders/{{orderId}}
 
 ###
 
 ### Example with hardcoded UUIDs:
 
 ### Create Order
-POST http://localhost:8080/api/orders
+POST http://localhost:8080/orders
 Content-Type: application/json
 
 {
@@ -57,24 +57,24 @@ Content-Type: application/json
 ###
 
 ### Accept Order (use orderId from create response)
-POST http://localhost:8080/api/orders/PASTE-ORDER-ID-HERE/accept
+POST http://localhost:8080/orders/PASTE-ORDER-ID-HERE/accept
 Content-Type: application/json
 
 ###
 
 ### Mark Order Ready
-POST http://localhost:8080/api/orders/PASTE-ORDER-ID-HERE/ready
+POST http://localhost:8080/orders/PASTE-ORDER-ID-HERE/ready
 Content-Type: application/json
 
 ###
 
 ### Delete Order
-DELETE http://localhost:8080/api/orders/PASTE-ORDER-ID-HERE
+DELETE http://localhost:8080/orders/PASTE-ORDER-ID-HERE
 
 ###
 
 ### Reject Order (alternative to accept)
-POST http://localhost:8080/api/orders/PASTE-ORDER-ID-HERE/reject
+POST http://localhost:8080/orders/PASTE-ORDER-ID-HERE/reject
 Content-Type: application/json
 
 {

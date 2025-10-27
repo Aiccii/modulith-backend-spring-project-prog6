@@ -31,3 +31,27 @@ build/
 
 ### VS Code ###
 .vscode/
+
+infrastructure/idp_mysql_data
+/infrastructure/idp_mysql_data/
+infrastructure/postgresql
+infrastructure/rabbitmq
+
+
+### Claude Code ###
+.claude/
+CLAUDE.md
+
+### Reference Projects ###
+piggybank-modulith/
+/MANUAL_RESTAURANT_CONTROL_IMPLEMENTATION.md
+/keep-dishes-going.pdf
+/delivery-service.pdf
+/CODE_ANALYSIS.md
+/be.kdg.backend_structure.txt
+/be.kdg.backend_structure.md
+/SCHEDULING_COMPLETE.md
+/SCHEDULING_IMPLEMENTATION.md
+/src/main/java/be/kdg/backend/common/config/EventExternalizationConfig.java
+todo.md
+/todo-local.md

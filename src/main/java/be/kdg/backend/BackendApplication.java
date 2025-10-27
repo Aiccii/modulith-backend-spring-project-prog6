@@ -10,6 +10,7 @@ import org.springframework.modulith.Modulith;
 import org.springframework.modulith.core.ApplicationModules;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
+@SpringBootApplication
 @Modulith
 @EnableScheduling
 public class BackendApplication {
