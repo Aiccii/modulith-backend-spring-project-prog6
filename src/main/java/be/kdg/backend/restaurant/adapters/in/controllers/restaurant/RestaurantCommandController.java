@@ -9,12 +9,14 @@ import be.kdg.backend.restaurant.ports.in.dish.ApplyAllPendingChangesUseCase;
 import be.kdg.backend.restaurant.ports.in.restaurant.*;
 import be.kdg.backend.restaurant.ports.out.restaurant.LoadRestaurantsPort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 import java.util.UUID;
 
 @RestController
+@PreAuthorize("hasRole('owner')")
 public class RestaurantCommandController {
 
 

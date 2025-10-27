@@ -9,12 +9,14 @@ import be.kdg.backend.restaurant.domain.dish.VisibilityDateChanger;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.dish.*;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 import java.util.UUID;
 
 @RestController
+@PreAuthorize("hasRole('owner')")
 public class DishCommandController {
 
 

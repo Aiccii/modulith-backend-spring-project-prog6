@@ -4,6 +4,7 @@ import be.kdg.backend.orders.domain.OrderId;
 import be.kdg.backend.orders.ports.in.order.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -32,6 +33,7 @@ public class OrderCommandController {
 
 
     @PostMapping("/create-order")
+    @PreAuthorize("hasRole('customer')")
     public ResponseEntity<OrderCreatedResponse> createOrder(@RequestBody CreateOrderRequest request) {
         CreateOrderCommand command = new CreateOrderCommand(request.restaurantId(), request.customerId());
         OrderId orderId = createOrderUseCase.createOrder(command);
@@ -40,6 +42,7 @@ public class OrderCommandController {
     }
 
     @PostMapping("/order/{orderId}/accept")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<Void> acceptOrder(@PathVariable UUID orderId) {
         AcceptOrderCommand command = new AcceptOrderCommand(new OrderId(orderId));
         acceptOrderUseCase.acceptOrder(command);
@@ -47,6 +50,7 @@ public class OrderCommandController {
     }
 
     @PostMapping("/order/{orderId}/reject")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<Void> rejectOrder(
             @PathVariable UUID orderId,
             @RequestBody RejectOrderRequest request) {
@@ -59,6 +63,7 @@ public class OrderCommandController {
     }
 
     @PostMapping("/order/{orderId}/ready")
+    @PreAuthorize("hasRole('owner')")
     public ResponseEntity<Void> markOrderReady(@PathVariable UUID orderId) {
         MarkOrderReadyCommand command = new MarkOrderReadyCommand(new OrderId(orderId));
         markOrderReadyUseCase.markOrderReady(command);
@@ -66,6 +71,7 @@ public class OrderCommandController {
     }
 
     @DeleteMapping("/order/{orderId}")
+    @PreAuthorize("hasRole('owner') or hasRole('customer')")
     public ResponseEntity<Void> deleteOrder(@PathVariable UUID orderId) {
         DeleteOrderCommand command = new DeleteOrderCommand(new OrderId(orderId));
         deleteOrderUseCase.deleteOrder(command);
