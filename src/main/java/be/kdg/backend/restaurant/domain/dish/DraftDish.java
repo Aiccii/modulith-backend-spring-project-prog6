@@ -5,17 +5,18 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Getter
 @Setter
 public class DraftDish {
 
     private DraftDishId id;
-    private DishId baseDishId; // null if it’s a brand new dish not yet published
+    private DishId baseDishId; // null if it's a brand new dish not yet published
     private RestaurantId restaurantId;
     private String name;
     private DishType dishType;
-    private FoodTags foodTags;
+    private Set<FoodTags> foodTags;
     private String description;
     private float price;
     private String imageUrl;
@@ -25,7 +26,7 @@ public class DraftDish {
     private DishStatusActions dishStatusActions;
     private boolean published = false;
 
-    public DraftDish(DraftDishId id, DishId baseDishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
+    public DraftDish(DraftDishId id, DishId baseDishId, RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
         this.id = id;
         this.baseDishId = baseDishId;
         this.restaurantId = restaurantId;
@@ -43,7 +44,7 @@ public class DraftDish {
 
 
 
-    public DraftDish(DraftDishId id, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
+    public DraftDish(DraftDishId id, RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -57,7 +58,7 @@ public class DraftDish {
         this.scheduledPublishAt = scheduledPublishAt;
     }
 
-    public DraftDish(DishId baseDishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
+    public DraftDish(DishId baseDishId, RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, LocalDateTime createdAt, LocalDateTime scheduledPublishAt) {
         this.baseDishId = baseDishId;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -71,7 +72,7 @@ public class DraftDish {
         this.scheduledPublishAt = scheduledPublishAt;
     }
 
-    public DraftDish(DraftDishId draftDishId, DishId dishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility ) {
+    public DraftDish(DraftDishId draftDishId, DishId dishId, RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility ) {
         this.id = draftDishId;
         this.baseDishId = dishId;
         this.restaurantId = restaurantId;
@@ -85,7 +86,7 @@ public class DraftDish {
     }
 
 
-    public DraftDish(DraftDishId draftDishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, DishStatusActions dishStatusActions) {
+    public DraftDish(DraftDishId draftDishId, RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, DishStatusActions dishStatusActions) {
         this.id = draftDishId;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -99,7 +100,7 @@ public class DraftDish {
     }
 
 
-    public DraftDish(RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl) {
+    public DraftDish(RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl) {
         this.restaurantId = restaurantId;
         this.name = name;
         this.dishType = dishType;
@@ -111,7 +112,7 @@ public class DraftDish {
         this.createdAt = LocalDateTime.now();
     }
 
-    public DraftDish(DishId baseDishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl) {
+    public DraftDish(DishId baseDishId, RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl) {
         this.baseDishId = baseDishId;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -124,7 +125,7 @@ public class DraftDish {
         this.createdAt = LocalDateTime.now();
     }
 
-    public DraftDish(DraftDishId id, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl) {
+    public DraftDish(DraftDishId id, RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -137,7 +138,7 @@ public class DraftDish {
         this.createdAt = LocalDateTime.now();
     }
 
-    public DraftDish(DishId dishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishStatusActions dishStatusActions) {
+    public DraftDish(DishId dishId, RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishStatusActions dishStatusActions) {
         this.baseDishId = dishId;
         this.restaurantId = restaurantId;
         this.name = name;
@@ -151,7 +152,7 @@ public class DraftDish {
         this.dishStatusActions = dishStatusActions;
     }
 
-    public DraftDish(DraftDishId draftDishId, DishId dishId, RestaurantId restaurantId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, DishStatusActions dishStatusActions) {
+    public DraftDish(DraftDishId draftDishId, DishId dishId, RestaurantId restaurantId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, DishStatusActions dishStatusActions) {
         this.id = draftDishId;
         this.baseDishId = dishId;
         this.restaurantId = restaurantId;

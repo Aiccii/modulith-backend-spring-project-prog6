@@ -31,6 +31,9 @@ public class OrderJpaEntity {
     @Column(name = "rejection_reason")
     private String rejectionReason;
 
+    @Column(name = "tracking_token", nullable = false, unique = true)
+    private String trackingToken;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -50,6 +53,7 @@ public class OrderJpaEntity {
         this.customerId = order.getCustomerId().id();
         this.status = order.getStatus();
         this.rejectionReason = order.getRejectionReason();
+        this.trackingToken = order.getTrackingToken();
         this.createdAt = order.getCreatedAt();
         this.updatedAt = order.getUpdatedAt();
     }
@@ -62,6 +66,7 @@ public class OrderJpaEntity {
                 new CustomerId(this.customerId),
                 this.status,
                 this.rejectionReason,
+                this.trackingToken,
                 this.createdAt,
                 this.updatedAt
         );
@@ -106,6 +111,14 @@ public class OrderJpaEntity {
 
     public void setRejectionReason(String rejectionReason) {
         this.rejectionReason = rejectionReason;
+    }
+
+    public String getTrackingToken() {
+        return trackingToken;
+    }
+
+    public void setTrackingToken(String trackingToken) {
+        this.trackingToken = trackingToken;
     }
 
     public LocalDateTime getCreatedAt() {

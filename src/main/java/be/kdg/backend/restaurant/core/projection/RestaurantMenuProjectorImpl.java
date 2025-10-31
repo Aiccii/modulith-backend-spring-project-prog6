@@ -82,7 +82,8 @@ public class RestaurantMenuProjectorImpl implements RestaurantMenuProjector {
                 0,
                 0,
                 0,
-                PriceRange.CHEAP // Default price range
+                PriceRange.CHEAP
         );
     }
 }
+

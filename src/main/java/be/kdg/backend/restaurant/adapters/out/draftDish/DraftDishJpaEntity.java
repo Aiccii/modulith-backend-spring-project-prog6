@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -24,8 +26,11 @@ public class DraftDishJpaEntity {
     @Enumerated(EnumType.STRING)
     private DishType dishType;
 
+    @ElementCollection(targetClass = FoodTags.class, fetch = FetchType.EAGER)
+    @CollectionTable(name = "draft_dish_food_tags", schema = "kdg_restaurants", joinColumns = @JoinColumn(name = "draft_dish_id"))
     @Enumerated(EnumType.STRING)
-    private FoodTags foodTags;
+    @Column(name = "food_tag")
+    private Set<FoodTags> foodTags = new HashSet<>();
 
     private String description;
 

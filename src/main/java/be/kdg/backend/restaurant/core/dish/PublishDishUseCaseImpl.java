@@ -1,11 +1,8 @@
 package be.kdg.backend.restaurant.core.dish;
 
 import be.kdg.backend.common.events.DishPublishedEvent;
-import be.kdg.backend.restaurant.adapters.out.dish.DishJpaEntity;
-import be.kdg.backend.restaurant.adapters.out.dish.DishJpaRepository;
 import be.kdg.backend.restaurant.adapters.out.restaurant.RestaurantJpaRepository;
 import be.kdg.backend.restaurant.domain.dish.*;
-import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.dish.PublishDishCommand;
 import be.kdg.backend.restaurant.ports.in.dish.PublishDishUseCase;
 import be.kdg.backend.restaurant.ports.out.dish.LoadDishPort;
@@ -23,24 +20,18 @@ import java.util.UUID;
 public class PublishDishUseCaseImpl implements PublishDishUseCase {
 
 
-//    private final DishJpaRepository dishRepository;
-    private final UpdateDishPort updateDishPort; // TODO
+    private final UpdateDishPort updateDishPort;
     private final LoadDishPort loadDishPort;
-    private final RestaurantJpaRepository restaurantRepository;
     private final ApplicationEventPublisher eventPublisher;
 
 
     public PublishDishUseCaseImpl(UpdateDishPort updateDishPort, LoadDishPort loadDishPort, RestaurantJpaRepository restaurantRepository, ApplicationEventPublisher eventPublisher) {
         this.updateDishPort = updateDishPort;
         this.loadDishPort = loadDishPort;
-        this.restaurantRepository = restaurantRepository;
         this.eventPublisher = eventPublisher;
     }
 
-    /**
-     * @param publishDishCommand
-     * @return
-     */
+    // publish a dish to make it visible on the restaurant's menu
     @Override
     public Dish publishDish(PublishDishCommand publishDishCommand) {
 
@@ -49,6 +40,16 @@ public class PublishDishUseCaseImpl implements PublishDishUseCase {
                 .dishId()).orElseThrow(() -> new IllegalArgumentException("Dish not found"));
 
         if (dish.getRestaurantId().equals(publishDishCommand.restaurantId())) {
+            // Check if the dish is already published
+            if (dish.getDishVisibility() != be.kdg.backend.restaurant.domain.dish.DishVisibility.PUBLISHED) {
+                // check if we've reached the limit
+                long publishedCount = loadDishPort.countPublishedDishesByRestaurant(publishDishCommand.restaurantId());
+                if (publishedCount >= 10) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Cannot publish dish: Maximum of 10 published dishes reached for this restaurant");
+                }
+            }
+
             dish.publish();
             updateDishPort.update(new Dish(
                     dish.getDishId(),

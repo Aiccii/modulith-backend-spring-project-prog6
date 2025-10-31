@@ -21,7 +21,7 @@ public class DeleteCustomerUseCaseImpl implements DeleteCustomerUseCase {
     @Override
     @Transactional
     public void deleteCustomer(DeleteCustomerCommand command) {
-        // Verify customer exists before deleting
+        // check customer exists before deleting
         loadCustomerPort.loadCustomer(command.customerId())
                 .orElseThrow(() -> new IllegalArgumentException("Customer not found: " + command.customerId()));
 

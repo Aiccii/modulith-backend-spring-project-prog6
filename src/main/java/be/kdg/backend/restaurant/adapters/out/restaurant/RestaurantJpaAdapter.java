@@ -37,7 +37,7 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
      */
     @Override
     public Optional<Restaurant> findById(RestaurantId restaurant) {
-        return repository.findById(restaurant.uuid())
+        return repository.findByIdWithAddress(restaurant.uuid())
                 .map(entity -> {
                     List<RestaurantEventJpaEntity> windowEventEntities = this.repository
                             .findEventsByRestaurantAndFromDate(entity.getId(), entity.getPriceRangeDate());
@@ -62,6 +62,7 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
                             entity.getCuisineType(),
                             entity.getPreparationTimeInMinutes(),
                             mapOpeningHoursScheduleJpaToDomain(entity.getOpeningHours()),
+                            entity.getPriceRange(),
                             entity.isManuallyOpen(),
                             entity.isManualOverrideActive(),
                             eventWindow
@@ -76,7 +77,7 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
      */
     @Override
     public List<Restaurant> findAll() {
-        return repository.findAll()
+        return repository.findAllWithAddress()
                 .stream()
                 .map(entity -> {
                     // Load all events for this restaurant from the event table
@@ -104,6 +105,7 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
                             entity.getCuisineType(),
                             entity.getPreparationTimeInMinutes(),
                             mapOpeningHoursScheduleJpaToDomain(entity.getOpeningHours()),
+                            entity.getPriceRange(),
                             entity.isManuallyOpen(),
                             entity.isManualOverrideActive(),
                             eventWindow
@@ -119,15 +121,17 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
      */
     @Override
     public Restaurant update(Restaurant restaurant) {
-        RestaurantJpaEntity existing = repository.findById(restaurant.getId().uuid())
+        RestaurantJpaEntity existing = repository.findByIdWithAddress(restaurant.getId().uuid())
                 .orElseThrow(() -> new IllegalArgumentException("Restaurant not found"));
 
         // Update manual state
         existing.setManuallyOpen(restaurant.isManuallyOpen());
         existing.setManualOverrideActive(restaurant.isManualOverrideActive());
 
-        // Update opening hours if changed
-        existing.setOpeningHours(mapOpeningHoursScheduleToJpa(restaurant.getOpeningHoursSchedule()));
+        // Update opening hours - clear and add to existing collection (required for orphanRemoval)
+        List<OpeningHoursJpaEntity> newHours = mapOpeningHoursScheduleToJpa(restaurant.getOpeningHoursSchedule());
+        existing.getOpeningHours().clear();
+        existing.getOpeningHours().addAll(newHours);
 
         RestaurantJpaEntity updated = repository.save(existing);
 
@@ -171,6 +175,11 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
             // Order events are not stored in restaurant event window
             case ORDER_ACCEPTED, ORDER_REJECTED, ORDER_READY ->
                     throw new IllegalArgumentException("Order events should not be in restaurant event window");
+            case ORDER_PICKED_UP -> null;
+            case ORDER_DELIVERED -> null;
+            case DISH_PUBLISHED -> null;
+            case DISH_UNPUBLISHED -> null;
+            case DISH_OUT_OF_STOCK -> null;
         };
     }
 
@@ -251,7 +260,8 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
                 entity.getImageUrl(),
                 entity.getCuisineType(),
                 entity.getPreparationTimeInMinutes(),
-                mapOpeningHoursScheduleJpaToDomain(entity.getOpeningHours())
+                mapOpeningHoursScheduleJpaToDomain(entity.getOpeningHours()),
+                entity.getPriceRange()
         );
     }
 
@@ -278,6 +288,7 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
                 entity.getCuisineType(),
                 entity.getPreparationTimeInMinutes(),
                 mapOpeningHoursScheduleJpaToDomain(entity.getOpeningHours()),
+                entity.getPriceRange(),
                 entity.isManuallyOpen(),
                 entity.isManualOverrideActive(),
                 eventWindow
@@ -289,9 +300,9 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
         return new AddressJpaEntity(
                 address.getStreet(),
                 address.getNumber(),
-                address.getNumber(),
                 address.getCity(),
-                address.getPostalCode()
+                address.getPostalCode(),
+                address.getCountry()
         );
     }
 
@@ -308,7 +319,7 @@ public class RestaurantJpaAdapter implements LoadRestaurantsPort, UpdateRestaura
     private List<OpeningHoursJpaEntity> mapOpeningHoursScheduleToJpa(OpeningHoursSchedule schedule) {
         return schedule.getAllHours().stream()
                 .map(this::mapOpeningHoursToJpa)
-                .toList();
+                .collect(java.util.stream.Collectors.toList());  // Use Collectors.toList() for mutable list
     }
 
 

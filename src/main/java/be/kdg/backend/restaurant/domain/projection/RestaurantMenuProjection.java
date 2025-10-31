@@ -3,8 +3,9 @@ package be.kdg.backend.restaurant.domain.projection;
 import be.kdg.backend.restaurant.domain.restaurant.PriceRange;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 
-// A Projection has no domain events
 public class RestaurantMenuProjection {
+    // TODO no domain events
+
     private RestaurantId restaurantId;
     private String restaurantName;
     private int publishedDishCount;

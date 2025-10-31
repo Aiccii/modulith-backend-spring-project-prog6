@@ -8,17 +8,9 @@ public record DraftDishId(UUID uuid) {
         return new DraftDishId(uuid);
     }
 
-    // for testing
     public static DraftDishId create() {
-        return new DraftDishId(UUID.fromString("69999a22-5622-4797-ad49-62584f7892ac"));
+        return new DraftDishId(UUID.randomUUID());
     }
-
-//    public static DraftDishId create() {
-//        return new DraftDishId(UUID.randomUUID());
-//    }
-
-
-
 }
 
 

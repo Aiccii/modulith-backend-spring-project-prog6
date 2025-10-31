@@ -1,30 +1,58 @@
-### Schedule a dish to be published in 2 minutes
-@restaurantId = 6d87fb1e-9665-4bd2-9be3-2e9abcd9d2c6
-@dishId = 67300a22-5622-4797-ad49-62584f7892ad
-
-POST http://localhost:8080/dishes/schedule-visibility-change
+### STEP 1: Sign in as owner (run this first to get token)
+# @name ownerLogin
+POST http://localhost:8080/auth/signin
 Content-Type: application/json
 
 {
-  "restaurantId": "{{restaurantId}}",
+  "username": "owner",
+  "password": "password"
+}
+
+> {%
+    client.global.set("ownerToken", response.body.accessToken);
+    client.log("Owner token captured");
+%}
+
+###
+
+@dishId = 67300a22-5622-4797-ad49-62584f7892ad
+
+### Schedule a dish to be published in 2 minutes (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/dishes/schedule-visibility-change
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+{
   "dishId": "{{dishId}}",
   "action": "TO_BE_PUBLISHED",
   "scheduledDate": "2025-10-24T17:33:00"
 }
 
-### Schedule a dish to be unpublished in 5 minutes
+###
+
+### Schedule a dish to be unpublished in 5 minutes (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
 POST http://localhost:8080/dishes/schedule-visibility-change
 Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
 
 {
-  "restaurantId": "{{restaurantId}}",
   "dishId": "{{dishId}}",
   "action": "TO_BE_UNPUBLISHED",
   "scheduledDate": "2025-10-24T15:35:00"
 }
 
-### Publish a dish immediately (for comparison)
-POST http://localhost:8080/dishes/{{dishId}}/publish?restaurantId={{restaurantId}}
+###
 
-### Unpublish a dish immediately (for comparison)
-POST http://localhost:8080/dishes/{{dishId}}/unpublish?restaurantId={{restaurantId}}
+### Publish a dish immediately (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/dishes/{{dishId}}/publish
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Unpublish a dish immediately (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/dishes/{{dishId}}/unpublish
+Authorization: Bearer {{ownerToken}}

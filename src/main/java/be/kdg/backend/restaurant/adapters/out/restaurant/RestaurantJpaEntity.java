@@ -189,5 +189,13 @@ public class RestaurantJpaEntity {
     public List<RestaurantEventJpaEntity> getEvents() {
         return events;
     }
+
+    public void setPriceRange(PriceRange priceRange) {
+        this.priceRange = priceRange;
+    }
+
+    public void setPriceRangeDate(LocalDateTime priceRangeDate) {
+        this.priceRangeDate = priceRangeDate;
+    }
 }
 

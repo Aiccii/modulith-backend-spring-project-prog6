@@ -1,0 +1,57 @@
+### IMPORTANT: Two-Step Owner Setup Process
+### ==========================================
+###
+### STEP 1: Create user in Keycloak FIRST
+###   1. Go to http://localhost:8180
+###   2. Login as admin (username: admin, password: admin)
+###   3. Go to your realm (e.g., "myrealm")
+###   4. Create a new user:
+###      - Username: owner
+###      - Email: owner@kdg.be
+###      - First Name: John
+###      - Last Name: Doe
+###   5. Set password in "Credentials" tab
+###   6. Assign "owner" role in "Role mapping" tab
+###
+### STEP 2: Sign in to get JWT token, then create owner in database
+
+### STEP 2a: Sign in as the Keycloak user (run this first to get token)
+# @name ownerLogin
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "password"
+}
+
+> {%
+    client.global.set("ownerToken", response.body.accessToken);
+    client.log("Owner token captured");
+    client.log("Now run STEP 2b to create owner record in database");
+%}
+
+###
+
+### STEP 2b: Create owner in database (requires owner token)
+### NOTE: ownerId is automatically extracted from the JWT token - DO NOT include it!
+### The ownerId will match the Keycloak user's ID, ensuring synchronization
+POST http://localhost:8080/create-owner
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "password": "password",
+  "email": "owner@kdg.be"
+}
+
+> {%
+    client.log("Owner created in database");
+    client.log("Owner ID from database: " + response.body.ownerId);
+    client.log("This ID matches the Keycloak user's 'sub' claim");
+    client.log("You can now create a restaurant!");
+%}
+
+###

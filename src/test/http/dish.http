@@ -1,0 +1,81 @@
+@restaurantId = 8fae69e2-8be2-4035-8f7b-b341233e589b
+@dishId = 67300a22-5622-4797-ad49-62584f7892ad
+
+### STEP 1: Sign in as owner (run this first to get token)
+# @name ownerLogin
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "password"
+}
+
+> {%
+    client.global.set("ownerToken", response.body.accessToken);
+    client.log("Owner token captured");
+%}
+
+###
+
+### STEP 2: Create a new Dish (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/create-dish
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{ownerToken}}
+
+{
+  "name": "Spaghetti Carbonar",
+  "dishType": "MAIN",
+  "foodTags": ["LACTOSE"],
+  "description": "Classic Italian pasta with pancetta and parmesan",
+  "price": 14.5,
+  "imageUrl": "https://example.com/spaghetti.jpg",
+  "dishVisibility": "PUBLISHED"
+}
+
+###
+
+### Unpublish dish (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/dishes/{{dishId}}/unpublish
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Publish dish (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/dishes/{{dishId}}/publish
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Mark dish out of stock (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/dishes/{{dishId}}/out-of-stock
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Get dish by ID (public endpoint - no auth required, only returns PUBLISHED dishes)
+GET http://localhost:8080/dishes/{{dishId}}
+
+###
+
+### Get all published dishes (public endpoint - no auth required)
+GET http://localhost:8080/all-published-dishes
+
+###
+
+### Get all dishes for owner's restaurant (owner endpoint - requires auth, returns ALL dish statuses)
+GET http://localhost:8080/all-dishes
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Get dishes by restaurant (public endpoint - only returns PUBLISHED dishes)
+GET http://localhost:8080/restaurants/{{restaurantId}}/dishes

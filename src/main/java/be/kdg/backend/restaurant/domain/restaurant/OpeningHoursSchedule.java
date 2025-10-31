@@ -5,17 +5,16 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/**
- * Represents a restaurant's weekly opening hours schedule
- * Supports multiple time slots per day
- */
+
 public class OpeningHoursSchedule {
 
-    private final Map<DayOfWeek, List<OpeningHours>> weeklySchedule;
+    // Represents a restaurant's weekly opening hours schedule
+// Supports multiple time slots per day
+    private Map<DayOfWeek, List<OpeningHours>> weeklySchedule;
+
 
     public OpeningHoursSchedule() {
         this.weeklySchedule = new EnumMap<>(DayOfWeek.class);
-        // Initialize with empty lists for each day
         for (DayOfWeek day : DayOfWeek.values()) {
             weeklySchedule.put(day, new ArrayList<>());
         }
@@ -28,47 +27,37 @@ public class OpeningHoursSchedule {
         }
     }
 
-    /**
-     * Add opening hours for a specific day
-     */
+    // Add opening hours for a specific day
     public void addOpeningHours(OpeningHours hours) {
         weeklySchedule.get(hours.getDayOfWeek()).add(hours);
     }
 
-    /**
-     * Check if restaurant is open at given date/time according to schedule
-     */
+    // Check if restaurant is open at given date/time according to schedule
     public boolean isOpenAt(LocalDateTime dateTime) {
         DayOfWeek day = dateTime.getDayOfWeek();
         List<OpeningHours> hoursForDay = weeklySchedule.get(day);
 
         if (hoursForDay == null || hoursForDay.isEmpty()) {
-            return false; // Closed on this day
+            return false;
         }
 
         return hoursForDay.stream()
                 .anyMatch(hours -> hours.isOpenAt(dateTime));
     }
 
-    /**
-     * Get all opening hours for a specific day
-     */
+    // Get all opening hours for a specific day
     public List<OpeningHours> getHoursForDay(DayOfWeek day) {
         return new ArrayList<>(weeklySchedule.getOrDefault(day, Collections.emptyList()));
     }
 
-    /**
-     * Get all opening hours as a flat list
-     */
+    // Get all opening hours as a flat list for serialization
     public List<OpeningHours> getAllHours() {
         return weeklySchedule.values().stream()
                 .flatMap(List::stream)
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Check if restaurant is closed on a specific day
-     */
+    // Check if restaurant is closed on a specific day
     public boolean isClosedOnDay(DayOfWeek day) {
         List<OpeningHours> hours = weeklySchedule.get(day);
         return hours == null || hours.isEmpty();
@@ -76,5 +65,9 @@ public class OpeningHoursSchedule {
 
     public Map<DayOfWeek, List<OpeningHours>> getWeeklySchedule() {
         return new EnumMap<>(weeklySchedule);
+    }
+
+    public void setWeeklySchedule(Map<DayOfWeek, List<OpeningHours>> weeklySchedule) {
+        this.weeklySchedule = weeklySchedule;
     }
 }

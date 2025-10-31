@@ -5,3 +5,4 @@ import be.kdg.backend.restaurant.domain.projection.RestaurantMenuProjection;
 public interface UpdateRestaurantMenuProjectionPort {
     RestaurantMenuProjection update(RestaurantMenuProjection projection);
 }
+

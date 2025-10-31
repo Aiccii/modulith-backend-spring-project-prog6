@@ -25,15 +25,12 @@ public class UpdateCustomerUseCaseImpl implements UpdateCustomerUseCase {
         Customer customer = loadCustomerPort.loadCustomer(command.customerId())
                 .orElseThrow(() -> new IllegalArgumentException("Customer not found: " + command.customerId()));
 
-        // Update profile information
         customer.updateProfile(command.firstName(), command.lastName(), command.email());
 
-        // Update address if provided
         if (command.address() != null) {
             customer.updateAddress(command.address());
         }
 
-        // Update password if provided
         if (command.password() != null && !command.password().trim().isEmpty()) {
             customer.updatePassword(command.password());
         }

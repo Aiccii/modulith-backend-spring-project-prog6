@@ -26,8 +26,8 @@ public class CreateCustomerUseCaseImpl implements CreateCustomerUseCase {
         CustomerId customerId = new CustomerId(UUID.randomUUID());
 
         Customer customer;
+        // not registered
         if (command.customerType() == CustomerType.GUEST) {
-            // Guest customer without password
             customer = new Customer(
                     customerId,
                     command.firstName(),
@@ -36,7 +36,7 @@ public class CreateCustomerUseCaseImpl implements CreateCustomerUseCase {
                     command.address()
             );
         } else {
-            // Registered customer with password
+            // customer logged int
             customer = new Customer(
                     customerId,
                     command.firstName(),

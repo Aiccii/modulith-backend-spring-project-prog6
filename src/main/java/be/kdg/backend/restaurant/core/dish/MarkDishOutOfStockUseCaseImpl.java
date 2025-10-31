@@ -1,11 +1,7 @@
 package be.kdg.backend.restaurant.core.dish;
 
 import be.kdg.backend.common.events.DishMarkedOutOfStockEvent;
-import be.kdg.backend.restaurant.adapters.out.dish.DishJpaEntity;
-import be.kdg.backend.restaurant.adapters.out.dish.DishJpaRepository;
 import be.kdg.backend.restaurant.domain.dish.Dish;
-import be.kdg.backend.restaurant.domain.dish.DishId;
-import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 import be.kdg.backend.restaurant.ports.in.dish.MarkDishOutOfStockCommand;
 import be.kdg.backend.restaurant.ports.in.dish.MarkDishOutOfStockUseCase;
 import be.kdg.backend.restaurant.ports.out.dish.LoadDishPort;
@@ -30,10 +26,7 @@ public class MarkDishOutOfStockUseCaseImpl implements MarkDishOutOfStockUseCase 
         this.eventPublisher = eventPublisher;
     }
 
-    /**
-     * @param command
-     * @return
-     */
+    // mark a dish as out of stock immediately
     @Override
     public Dish MarkDishOutOfStock(MarkDishOutOfStockCommand command) {
         Dish dish = loadDishPort.loadById(command.dishId()).orElseThrow(() -> new IllegalArgumentException("Dish not found"));
@@ -52,7 +45,7 @@ public class MarkDishOutOfStockUseCaseImpl implements MarkDishOutOfStockUseCase 
                     dish.getRestaurantId()
             ));
 
-            // Publish event for projection
+            // publish event for projection
             eventPublisher.publishEvent(new DishMarkedOutOfStockEvent(
                     command.restaurantId().uuid(),
                     command.dishId().uuid()

@@ -6,3 +6,4 @@ public interface RestaurantMenuProjector {
     void project(DishMarkedOutOfStockProjectionCommand command);
     void project(PriceRangeChangedProjectionCommand command);
 }
+

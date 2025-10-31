@@ -30,16 +30,16 @@ public class ScheduleVisibilityChangeUseCaseImpl implements ScheduleVisibilityCh
     public VisibilityDateChanger scheduleChange(ScheduleVisibilityChangeCommand command) {
         log.info("Scheduling visibility change for dish {} at {}", command.dishId(), command.scheduledDate());
 
-        // Validate dish exists
+        // check dish exists
         loadDishPort.loadById(command.dishId())
                 .orElseThrow(() -> new IllegalArgumentException("Dish not found: " + command.dishId()));
 
-        // Validate scheduled date is in the future
+        // check scheduled date is in the future
         if (command.scheduledDate().isBefore(LocalDateTime.now())) {
             throw new IllegalArgumentException("Scheduled date must be in the future");
         }
 
-        // Create and persist the scheduled change
+        // create and persist the scheduled change
         VisibilityDateChanger change = new VisibilityDateChanger(
                 command.scheduledDate(),
                 command.restaurantId(),

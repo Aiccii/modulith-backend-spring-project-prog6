@@ -9,3 +9,4 @@ public record DishUnpublishedEvent(UUID uuid, EventCatalogue eventCatalogue, Loc
         this(UUID.randomUUID(), EventCatalogue.DISH_UNPUBLISHED, LocalDateTime.now(), restaurantId, dishId);
     }
 }
+

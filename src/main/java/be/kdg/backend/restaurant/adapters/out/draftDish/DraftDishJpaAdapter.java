@@ -74,6 +74,7 @@ public class DraftDishJpaAdapter implements CreateDraftDishPort, UpdateDraftDish
      */
     @Override
     public List<DraftDish> loadAllByRestaurant(RestaurantId restaurantId) {
+        System.err.println("not ok");
         return repository.findAllByRestaurantId(restaurantId.uuid()).stream().map(this::mapToDomain).toList();
     }
 

@@ -1,0 +1,49 @@
+### STEP 1: Sign in as owner (run this first to get token)
+# @name ownerLogin
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "password"
+}
+
+> {%
+    client.global.set("ownerToken", response.body.accessToken);
+    client.log("Owner token captured");
+%}
+
+###
+
+### STEP 2: Edit existing draft dish (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+PUT http://localhost:8080/drafts/b8f3e1de-7b32-4b1a-9c32-5b64a44cf3e1/edit-draft
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+{
+  "name": "Aglio e olio",
+  "dishType": "MAIN",
+  "dishVisibility": "DRAFT",
+  "description": "Updated description: Rich tomato sauce with minced beef.",
+  "price": 15.00,
+  "imageUrl": "https://example.com/images/spaghetti-updated.jpg",
+  "published": false
+}
+
+###
+
+### STEP 3: Create new draft dish (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/create-draft-dish
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+{
+  "name": "Tomato Soup (Draft)",
+  "dishType": "STARTER",
+  "foodTags": "LACTOSE",
+  "description": "Creamy tomato soup with basil and olive oil.",
+  "price": 6.50,
+  "imageUrl": "https://example.com/images/tomato-soup.jpg"
+}

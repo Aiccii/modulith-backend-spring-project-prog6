@@ -7,6 +7,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -20,8 +22,11 @@ public class DishJpaEntity {
     private String name;
     @Enumerated(EnumType.STRING)
     private DishType dishType;
+    @ElementCollection(targetClass = FoodTags.class, fetch = FetchType.EAGER)
+    @CollectionTable(name = "dish_food_tags", schema = "kdg_restaurants", joinColumns = @JoinColumn(name = "dish_id"))
     @Enumerated(EnumType.STRING)
-    private FoodTags foodTags;
+    @Column(name = "food_tag")
+    private Set<FoodTags> foodTags = new HashSet<>();
     private String description;
     private float price;
     private String imageUrl;
@@ -34,7 +39,7 @@ public class DishJpaEntity {
     }
 
 
-    public DishJpaEntity(UUID id, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, UUID restaurantId) {
+    public DishJpaEntity(UUID id, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, UUID restaurantId) {
         this.id = id;
         this.name = name;
         this.dishType = dishType;
@@ -46,7 +51,7 @@ public class DishJpaEntity {
         this.restaurantId = restaurantId;
     }
 
-    public DishJpaEntity(String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, UUID restaurantId) {
+    public DishJpaEntity(String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, UUID restaurantId) {
         this.name = name;
         this.dishType = dishType;
         this.foodTags = foodTags;

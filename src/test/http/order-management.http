@@ -1,39 +1,77 @@
-### Accept Order
-POST http://localhost:8080/orders/{{orderId}}/accept
+### STEP 1: Sign in as owner (run this first to get token)
+# @name ownerLogin
+POST http://localhost:8080/auth/signin
 Content-Type: application/json
 
-### Reject Order
-POST http://localhost:8080/orders/{{orderId}}/reject
+{
+  "username": "owner",
+  "password": "password"
+}
+
+> {%
+    client.global.set("ownerToken", response.body.accessToken);
+    client.log("Owner token captured");
+%}
+
+###
+
+### STEP 2: Accept Order (requires owner token)
+POST http://localhost:8080/order/{{orderId}}/accept
 Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Reject Order (requires owner token)
+POST http://localhost:8080/order/{{orderId}}/reject
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
 
 {
   "rejectionReason": "Ingredients not available"
 }
 
-### Example: Accept a specific order
-POST http://localhost:8080/orders/550e8400-e29b-41d4-a716-446655440000/accept
-Content-Type: application/json
+###
 
-### Example: Reject a specific order with reason
-POST http://localhost:8080/orders/550e8400-e29b-41d4-a716-446655440001/reject
+### Example: Accept a specific order (requires owner token)
+POST http://localhost:8080/order/550e8400-e29b-41d4-a716-446655440000/accept
 Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Example: Reject a specific order with reason (requires owner token)
+POST http://localhost:8080/order/550e8400-e29b-41d4-a716-446655440001/reject
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
 
 {
   "rejectionReason": "Kitchen is too busy, cannot fulfill this order at this time"
 }
 
-### Example: Reject order - too late (must close soon)
-POST http://localhost:8080/orders/550e8400-e29b-41d4-a716-446655440002/reject
+###
+
+### Example: Reject order - too late (must close soon) (requires owner token)
+POST http://localhost:8080/order/550e8400-e29b-41d4-a716-446655440002/reject
 Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
 
 {
   "rejectionReason": "Restaurant closing in 15 minutes"
 }
 
-### Mark Order as Ready (triggers OrderReadyEvent -> RabbitMQ -> Delivery Service)
-POST http://localhost:8080/orders/{{orderId}}/ready
-Content-Type: application/json
+###
 
-### Example: Mark specific order ready for pickup
-POST http://localhost:8080/orders/550e8400-e29b-41d4-a716-446655440000/ready
+### Mark Order as Ready (triggers OrderReadyEvent -> RabbitMQ -> Delivery Service) (requires owner token)
+POST http://localhost:8080/order/{{orderId}}/ready
 Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Example: Mark specific order ready for pickup (requires owner token)
+POST http://localhost:8080/order/550e8400-e29b-41d4-a716-446655440000/ready
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+###

@@ -21,7 +21,7 @@ public class DeleteOrderUseCaseImpl implements DeleteOrderUseCase {
     @Override
     @Transactional
     public void deleteOrder(DeleteOrderCommand command) {
-        // Verify order exists before deleting
+        // check order exists before deleting
         loadOrderPort.loadOrder(command.orderId())
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + command.orderId()));
 

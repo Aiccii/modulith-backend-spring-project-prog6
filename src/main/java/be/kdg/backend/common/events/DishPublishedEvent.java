@@ -9,3 +9,4 @@ public record DishPublishedEvent(UUID uuid, EventCatalogue eventCatalogue, Local
         this(UUID.randomUUID(), EventCatalogue.DISH_PUBLISHED, LocalDateTime.now(), restaurantId, dishId);
     }
 }
+

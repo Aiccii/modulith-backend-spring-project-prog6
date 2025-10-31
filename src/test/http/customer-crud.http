@@ -6,8 +6,8 @@
 
 ###
 
-### Step 1: Create a REGISTERED customer (with password)
-POST http://localhost:8080/customers
+### STEP 1: Create a REGISTERED customer (PUBLIC - no auth required)
+POST http://localhost:8080/customer
 Content-Type: application/json
 
 {
@@ -32,8 +32,25 @@ Content-Type: application/json
 
 ###
 
-### Step 2: Create a GUEST customer (without password)
-POST http://localhost:8080/customers
+### Sign in as customer to get token for update/delete operations
+# @name customerLogin
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "username": "customer",
+  "password": "password"
+}
+
+> {%
+    client.global.set("customerToken", response.body.accessToken);
+    client.log("Customer token captured");
+%}
+
+###
+
+### STEP 2: Create a GUEST customer (PUBLIC - no auth required)
+POST http://localhost:8080/customer
 Content-Type: application/json
 
 {
@@ -51,9 +68,10 @@ Content-Type: application/json
 
 ###
 
-### Step 3: Update customer profile
-PUT http://localhost:8080/customers/{{customerId}}
+### STEP 3: Update customer profile (requires customer token)
+PUT http://localhost:8080/customer/{{customerId}}
 Content-Type: application/json
+Authorization: Bearer {{customerToken}}
 
 {
   "firstName": "John Updated",
@@ -69,9 +87,10 @@ Content-Type: application/json
 
 ###
 
-### Step 4: Update only profile (no address change)
-PUT http://localhost:8080/customers/{{customerId}}
+### STEP 4: Update only profile (no address change) (requires customer token)
+PUT http://localhost:8080/customer/{{customerId}}
 Content-Type: application/json
+Authorization: Bearer {{customerToken}}
 
 {
   "firstName": "John Final",
@@ -81,15 +100,16 @@ Content-Type: application/json
 
 ###
 
-### Step 5: Delete customer
-DELETE http://localhost:8080/customers/{{customerId}}
+### STEP 5: Delete customer (requires customer token)
+DELETE http://localhost:8080/customer/{{customerId}}
+Authorization: Bearer {{customerToken}}
 
 ###
 
 ### Example with hardcoded UUIDs:
 
-### Create Registered Customer
-POST http://localhost:8080/customers
+### Create Registered Customer (PUBLIC)
+POST http://localhost:8080/customer
 Content-Type: application/json
 
 {
@@ -107,8 +127,8 @@ Content-Type: application/json
 
 ###
 
-### Create Guest Customer
-POST http://localhost:8080/customers
+### Create Guest Customer (PUBLIC)
+POST http://localhost:8080/customer
 Content-Type: application/json
 
 {
@@ -125,9 +145,10 @@ Content-Type: application/json
 
 ###
 
-### Update Customer (use customerId from create response)
-PUT http://localhost:8080/customers/PASTE-CUSTOMER-ID-HERE
+### Update Customer (requires customer token - use customerId from create response)
+PUT http://localhost:8080/customer/PASTE-CUSTOMER-ID-HERE
 Content-Type: application/json
+Authorization: Bearer {{customerToken}}
 
 {
   "firstName": "Updated",
@@ -142,7 +163,8 @@ Content-Type: application/json
 
 ###
 
-### Delete Customer
-DELETE http://localhost:8080/customers/PASTE-CUSTOMER-ID-HERE
+### Delete Customer (requires customer token)
+DELETE http://localhost:8080/customer/PASTE-CUSTOMER-ID-HERE
+Authorization: Bearer {{customerToken}}
 
 ###

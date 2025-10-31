@@ -11,6 +11,7 @@ public class Order {
     private CustomerId customerId;
     private OrderStatus status;
     private String rejectionReason;
+    private String trackingToken;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private List<Object> uncommittedEvents = new ArrayList<>();
@@ -21,18 +22,20 @@ public class Order {
         this.restaurantId = restaurantId;
         this.customerId = customerId;
         this.status = OrderStatus.PENDING;
+        this.trackingToken = UUID.randomUUID().toString();
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
 
     // for restoring from persistence
     public Order(OrderId id, UUID restaurantId, CustomerId customerId, OrderStatus status,
-                 String rejectionReason, LocalDateTime createdAt, LocalDateTime updatedAt) {
+                 String rejectionReason, String trackingToken, LocalDateTime createdAt, LocalDateTime updatedAt) {
         this.id = id;
         this.restaurantId = restaurantId;
         this.customerId = customerId;
         this.status = status;
         this.rejectionReason = rejectionReason;
+        this.trackingToken = trackingToken;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -65,6 +68,22 @@ public class Order {
         this.updatedAt = LocalDateTime.now();
     }
 
+    public void markPickedUp() {
+        if (this.status != OrderStatus.READY) {
+            throw new IllegalStateException("Only ready orders can be marked as picked up");
+        }
+        this.status = OrderStatus.PICKED_UP;
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public void markDelivered() {
+        if (this.status != OrderStatus.PICKED_UP) {
+            throw new IllegalStateException("Only picked up orders can be marked as delivered");
+        }
+        this.status = OrderStatus.DELIVERED;
+        this.updatedAt = LocalDateTime.now();
+    }
+
 
     public OrderId getId() {
         return id;
@@ -84,6 +103,10 @@ public class Order {
 
     public String getRejectionReason() {
         return rejectionReason;
+    }
+
+    public String getTrackingToken() {
+        return trackingToken;
     }
 
     public LocalDateTime getCreatedAt() {

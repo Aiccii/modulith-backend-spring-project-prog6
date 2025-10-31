@@ -1,14 +1,8 @@
 package be.kdg.backend.restaurant.core.dish;
 
 import be.kdg.backend.common.events.DishUnpublishedEvent;
-import be.kdg.backend.restaurant.adapters.out.dish.DishJpaEntity;
-import be.kdg.backend.restaurant.adapters.out.dish.DishJpaRepository;
 import be.kdg.backend.restaurant.adapters.out.restaurant.RestaurantJpaRepository;
 import be.kdg.backend.restaurant.domain.dish.Dish;
-import be.kdg.backend.restaurant.domain.dish.DishId;
-import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
-import be.kdg.backend.restaurant.ports.in.dish.PublishDishCommand;
-import be.kdg.backend.restaurant.ports.in.dish.PublishDishUseCase;
 import be.kdg.backend.restaurant.ports.in.dish.UnPublishDishCommand;
 import be.kdg.backend.restaurant.ports.in.dish.UnPublishDishUseCase;
 import be.kdg.backend.restaurant.ports.out.dish.LoadDishPort;
@@ -37,10 +31,8 @@ public class UnPublishDishUseCaseImpl implements UnPublishDishUseCase {
         this.eventPublisher = eventPublisher;
     }
 
-    /**
-     * @param unPublishDishCommand
-     * @return
-     */
+    // unpublish a dish to hide it from the restaurant's menu
+    // this dish still exists but won't be shown to customers
     @Override
     public Dish unPublishDish(UnPublishDishCommand unPublishDishCommand) {
         Dish dish = loadDishPort.loadById(unPublishDishCommand
@@ -60,7 +52,7 @@ public class UnPublishDishUseCaseImpl implements UnPublishDishUseCase {
                     dish.getRestaurantId()
             ));
 
-            // Publish event for projection
+            // publish event for projection
             eventPublisher.publishEvent(new DishUnpublishedEvent(
                     unPublishDishCommand.restaurantId().uuid(),
                     unPublishDishCommand.dishId().uuid()

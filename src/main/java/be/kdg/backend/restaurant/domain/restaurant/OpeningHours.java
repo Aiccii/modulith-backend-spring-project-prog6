@@ -6,9 +6,12 @@ import java.time.LocalTime;
 
 public class OpeningHours {
 
-    private final DayOfWeek dayOfWeek;
-    private final LocalTime openingTime;
-    private final LocalTime closingTime;
+    private DayOfWeek dayOfWeek;
+    private LocalTime openingTime;
+    private LocalTime closingTime;
+
+    public OpeningHours() {
+    }
 
     public OpeningHours(DayOfWeek day, LocalTime openTime, LocalTime closeTime) {
         if (closeTime.isBefore(openTime)) {
@@ -25,16 +28,27 @@ public class OpeningHours {
                 !dateTime.toLocalTime().isAfter(closingTime);
     }
 
-
     public DayOfWeek getDayOfWeek() {
         return dayOfWeek;
+    }
+
+    public void setDayOfWeek(DayOfWeek dayOfWeek) {
+        this.dayOfWeek = dayOfWeek;
     }
 
     public LocalTime getOpeningTime() {
         return openingTime;
     }
 
+    public void setOpeningTime(LocalTime openingTime) {
+        this.openingTime = openingTime;
+    }
+
     public LocalTime getClosingTime() {
         return closingTime;
+    }
+
+    public void setClosingTime(LocalTime closingTime) {
+        this.closingTime = closingTime;
     }
 }

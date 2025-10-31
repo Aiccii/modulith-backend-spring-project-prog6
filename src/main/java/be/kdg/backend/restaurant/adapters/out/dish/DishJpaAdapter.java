@@ -29,10 +29,6 @@ public class DishJpaAdapter implements CreateDishPort, UpdateDishPort, LoadDishP
         this.repository = repository;
     }
 
-    /**
-     * @param dish
-     * @return
-     */
     @Override
     public Dish create(Dish dish) {
         DishJpaEntity entity = mapToJpa(dish);
@@ -75,18 +71,11 @@ public class DishJpaAdapter implements CreateDishPort, UpdateDishPort, LoadDishP
     }
 
 
-    /**
-     * @param dish
-     */
     @Override
     public void deleteDish(Dish dish) {
         repository.deleteById(dish.getDishId().uuid());
     }
 
-    /**
-     * @param id
-     * @return
-     */
     @Override
     public Optional<Dish> loadById(DishId id) {
         return repository.findById(id.uuid()).map(
@@ -104,9 +93,6 @@ public class DishJpaAdapter implements CreateDishPort, UpdateDishPort, LoadDishP
         );
     }
 
-    /**
-     * @return
-     */
     @Override
     public List<Dish> loadAll() {
         return repository.findAll().stream().map(
@@ -123,19 +109,24 @@ public class DishJpaAdapter implements CreateDishPort, UpdateDishPort, LoadDishP
         )).toList();
     }
 
-    /**
-     * @param restaurantId
-     * @return
-     */
     @Override
     public List<Dish> loadAllByRestaurant(RestaurantId restaurantId) {
-        return repository.findAllByRestaurantId(restaurantId.uuid());
+        return repository.findAllByRestaurantId(restaurantId.uuid())
+                .stream()
+                .map(entity -> new Dish(
+                        DishId.of(entity.getId()),
+                        entity.getName(),
+                        entity.getDishType(),
+                        entity.getFoodTags(),
+                        entity.getDescription(),
+                        entity.getPrice(),
+                        entity.getImageUrl(),
+                        entity.getDishVisibility(),
+                        RestaurantId.of(entity.getRestaurantId())
+                ))
+                .toList();
     }
 
-    /**
-     * @param dish
-     * @return
-     */
     @Override
     public Dish update(Dish dish) {
         DishJpaEntity entity = mapToJpa(dish);
@@ -143,5 +134,13 @@ public class DishJpaAdapter implements CreateDishPort, UpdateDishPort, LoadDishP
         DishJpaEntity jpaEntity = repository.save(entity);
 
         return mapToDomain(jpaEntity);
+    }
+
+    @Override
+    public long countPublishedDishesByRestaurant(RestaurantId restaurantId) {
+        return repository.countByRestaurantIdAndDishVisibility(
+                restaurantId.uuid(),
+                be.kdg.backend.restaurant.domain.dish.DishVisibility.PUBLISHED
+        );
     }
 }

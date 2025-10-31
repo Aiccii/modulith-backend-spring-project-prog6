@@ -56,7 +56,7 @@ public class ApplyAllPendingChangesUseCaseImpl implements ApplyAllPendingChanges
 
 
         List<DraftDish> toPublish = draftDishes.stream()
-                .filter(d -> d.getDishStatusActions() == DishStatusActions.PENDING_CHANGES)
+                .filter(d -> d.getDishStatusActions() == DishStatusActions.TO_BE_PUBLISHED)
                 .toList();
 
 

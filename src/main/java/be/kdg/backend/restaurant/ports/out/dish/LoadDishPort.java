@@ -15,4 +15,6 @@ public interface LoadDishPort {
     List<Dish> loadAll();
 
     List<Dish> loadAllByRestaurant(RestaurantId restaurantId);
+
+    long countPublishedDishesByRestaurant(RestaurantId restaurantId);
 }

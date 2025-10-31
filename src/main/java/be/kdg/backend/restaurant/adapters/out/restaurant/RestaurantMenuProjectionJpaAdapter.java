@@ -71,3 +71,4 @@ public class RestaurantMenuProjectionJpaAdapter implements LoadRestaurantMenuPro
         );
     }
 }
+

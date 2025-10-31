@@ -16,8 +16,9 @@ public class Restaurant {
     private final CuisineType cuisineType;
     private final Integer preparationTimeInMinutes;
     private final OpeningHoursSchedule openingHoursSchedule;
+    private final PriceRange priceRange;
 
-    // Manual open/close state
+    // manuale open/close state
     private boolean manuallyOpen;
     private boolean manualOverrideActive;
 
@@ -27,7 +28,7 @@ public class Restaurant {
 
 
 
-    public Restaurant(RestaurantId id, String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule, RestaurantEventWindow eventWindow) {
+    public Restaurant(RestaurantId id, String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule, PriceRange priceRange, RestaurantEventWindow eventWindow) {
         this.id = id;
         this.name = name;
         this.address = address;
@@ -36,12 +37,13 @@ public class Restaurant {
         this.cuisineType = cuisineType;
         this.preparationTimeInMinutes = preparationTimeInMinutes;
         this.openingHoursSchedule = openingHoursSchedule;
+        this.priceRange = priceRange;
         this.eventWindow = eventWindow;
         this.manuallyOpen = false;
         this.manualOverrideActive = false;
     }
 
-    public Restaurant(RestaurantId id, String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule, boolean manuallyOpen, boolean manualOverrideActive, RestaurantEventWindow eventWindow) {
+    public Restaurant(RestaurantId id, String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule, PriceRange priceRange, boolean manuallyOpen, boolean manualOverrideActive, RestaurantEventWindow eventWindow) {
         this.id = id;
         this.name = name;
         this.address = address;
@@ -50,12 +52,13 @@ public class Restaurant {
         this.cuisineType = cuisineType;
         this.preparationTimeInMinutes = preparationTimeInMinutes;
         this.openingHoursSchedule = openingHoursSchedule;
+        this.priceRange = priceRange;
         this.manuallyOpen = manuallyOpen;
         this.manualOverrideActive = manualOverrideActive;
         this.eventWindow = eventWindow;
     }
 
-    public Restaurant(String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule, RestaurantEventWindow eventWindow) {
+    public Restaurant(String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule, PriceRange priceRange, RestaurantEventWindow eventWindow) {
         this.name = name;
         this.address = address;
         this.email = email;
@@ -63,12 +66,13 @@ public class Restaurant {
         this.cuisineType = cuisineType;
         this.preparationTimeInMinutes = preparationTimeInMinutes;
         this.openingHoursSchedule = openingHoursSchedule;
+        this.priceRange = priceRange;
         this.eventWindow = eventWindow;
         this.manuallyOpen = false;
         this.manualOverrideActive = false;
     }
 
-    public Restaurant(RestaurantId restaurantId, String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule) {
+    public Restaurant(RestaurantId restaurantId, String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule, PriceRange priceRange) {
         this.id = restaurantId;
         this.name = name;
         this.address = address;
@@ -77,11 +81,12 @@ public class Restaurant {
         this.cuisineType = cuisineType;
         this.preparationTimeInMinutes = preparationTimeInMinutes;
         this.openingHoursSchedule = openingHoursSchedule;
+        this.priceRange = priceRange;
         this.manuallyOpen = false;
         this.manualOverrideActive = false;
     }
 
-    public Restaurant(String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule) {
+    public Restaurant(String name, Address address, String email, String imageUrl, CuisineType cuisineType, Integer preparationTimeInMinutes, OpeningHoursSchedule openingHoursSchedule, PriceRange priceRange) {
         this.name = name;
         this.address = address;
         this.email = email;
@@ -89,6 +94,7 @@ public class Restaurant {
         this.cuisineType = cuisineType;
         this.preparationTimeInMinutes = preparationTimeInMinutes;
         this.openingHoursSchedule = openingHoursSchedule;
+        this.priceRange = priceRange;
         this.manuallyOpen = false;
         this.manualOverrideActive = false;
     }
@@ -108,18 +114,14 @@ public class Restaurant {
         this.manualOverrideActive = false;
     }
 
-    /**
-     * Check if restaurant is currently open
-     * Manual override takes precedence over scheduled hours
-     */
+    // Check if restaurant is currently open
+    // Manual override takes precedence over scheduled hours
     public boolean isOpen() {
         return isOpenAt(LocalDateTime.now());
     }
 
-    /**
-     * Check if restaurant is open at a specific date/time
-     * Manual override takes precedence over scheduled hours
-     */
+    // Check if restaurant is open at a specific date/time
+    // Manual override takes precedence over scheduled hours
     public boolean isOpenAt(LocalDateTime dateTime) {
         if (manualOverrideActive) {
             return manuallyOpen;
@@ -173,5 +175,9 @@ public class Restaurant {
 
     public RestaurantEventWindow getEventWindow() {
         return eventWindow;
+    }
+
+    public PriceRange getPriceRange() {
+        return priceRange;
     }
 }

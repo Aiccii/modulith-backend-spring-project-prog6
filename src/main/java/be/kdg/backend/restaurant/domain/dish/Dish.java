@@ -2,12 +2,14 @@ package be.kdg.backend.restaurant.domain.dish;
 
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 
+import java.util.Set;
+
 public class Dish {
 
     private DishId dishId;
     private String name;
     private DishType dishType;
-    private FoodTags foodTags;
+    private Set<FoodTags> foodTags;
     private String description;
     private float price;
     private String imageUrl;
@@ -16,7 +18,7 @@ public class Dish {
     private DishStatusActions dishStatusActions;
 
 
-    public Dish(DishId dishId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, RestaurantId restaurantId) {
+    public Dish(DishId dishId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, RestaurantId restaurantId) {
         this.dishId = dishId;
         this.name = name;
         this.dishType = dishType;
@@ -28,7 +30,7 @@ public class Dish {
         this.restaurantId = restaurantId;
     }
 
-    public Dish(DishId dishId, String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
+    public Dish(DishId dishId, String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
         this.dishId = dishId;
         this.name = name;
         this.dishType = dishType;
@@ -40,7 +42,7 @@ public class Dish {
     }
 
 
-    public Dish(String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, RestaurantId restaurantId) {
+    public Dish(String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility, RestaurantId restaurantId) {
         this.name = name;
         this.dishType = dishType;
         this.foodTags = foodTags;
@@ -52,7 +54,7 @@ public class Dish {
     }
 
 
-    public Dish(String name, DishType dishType, FoodTags foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
+    public Dish(String name, DishType dishType, Set<FoodTags> foodTags, String description, float price, String imageUrl, DishVisibility dishVisibility) {
         this.name = name;
         this.dishType = dishType;
         this.foodTags = foodTags;
@@ -75,9 +77,9 @@ public class Dish {
         this.dishVisibility = DishVisibility.OUT_OF_STOCK;
     }
 
-    public VisibilityDateChanger setPublishScheduled() {
-        return Schedule.nextVisibilityDateChanger(restaurantId, dishId, dishStatusActions);
-    }
+//    public VisibilityDateChanger setPublishScheduled() {
+//        return Schedule.nextVisibilityDateChanger(restaurantId, dishId, dishStatusActions);
+//    }
 
     public Dish updateFromDraft(DraftDish draft) {
         this.name = draft.getName();
@@ -115,7 +117,7 @@ public class Dish {
         return dishType;
     }
 
-    public FoodTags getFoodTags() {
+    public Set<FoodTags> getFoodTags() {
         return foodTags;
     }
 

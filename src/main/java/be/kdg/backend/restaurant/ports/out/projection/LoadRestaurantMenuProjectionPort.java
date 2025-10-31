@@ -10,3 +10,4 @@ public interface LoadRestaurantMenuProjectionPort {
     Optional<RestaurantMenuProjection> loadBy(RestaurantId restaurantId);
     List<RestaurantMenuProjection> loadAll();
 }
+

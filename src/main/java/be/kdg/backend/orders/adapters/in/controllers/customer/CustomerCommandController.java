@@ -9,6 +9,8 @@ import be.kdg.backend.orders.domain.CustomerType;
 import be.kdg.backend.orders.ports.in.customers.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -55,7 +57,17 @@ public class CustomerCommandController {
     @PutMapping("/customer/{customerId}")
     public ResponseEntity<Void> updateCustomer(
             @PathVariable UUID customerId,
-            @RequestBody UpdateCustomerRequest request) {
+            @RequestBody UpdateCustomerRequest request,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        // Extract customer ID from JWT token to verify ownership
+        String customerIdFromToken = jwt.getClaimAsString("sub");
+        UUID authenticatedCustomerId = UUID.fromString(customerIdFromToken);
+
+        // Verify that the customer is updating their own profile
+        if (!customerId.equals(authenticatedCustomerId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
 
         Address address = null;
         if (request.streetName() != null) {
@@ -82,7 +94,19 @@ public class CustomerCommandController {
     }
 
     @DeleteMapping("/customer/{customerId}")
-    public ResponseEntity<Void> deleteCustomer(@PathVariable UUID customerId) {
+    public ResponseEntity<Void> deleteCustomer(
+            @PathVariable UUID customerId,
+            @AuthenticationPrincipal Jwt jwt) {
+
+        // Extract customer ID from JWT token to verify ownership
+        String customerIdFromToken = jwt.getClaimAsString("sub");
+        UUID authenticatedCustomerId = UUID.fromString(customerIdFromToken);
+
+        // Verify that the customer is deleting their own account
+        if (!customerId.equals(authenticatedCustomerId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
         DeleteCustomerCommand command = new DeleteCustomerCommand(new CustomerId(customerId));
         deleteCustomerUseCase.deleteCustomer(command);
         return ResponseEntity.noContent().build();

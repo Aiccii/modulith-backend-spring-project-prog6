@@ -5,3 +5,4 @@ import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 
 public record PriceRangeChangedProjectionCommand(RestaurantId restaurantId, PriceRange newPriceRange) {
 }
+

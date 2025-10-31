@@ -1,14 +1,45 @@
-### Get restaurant status
+### STEP 1: Sign in as owner (run this first to get token)
+# @name ownerLogin
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "password"
+}
+
+> {%
+    client.global.set("ownerToken", response.body.accessToken);
+    client.log("Owner token captured");
+%}
+
+###
+
+### Get restaurant status (public endpoint)
 GET http://localhost:8080/restaurants/{{restaurantId}}/status
 
-### Manually open restaurant (override scheduled hours)
-POST http://localhost:8080/restaurants/{{restaurantId}}/manually-open
+###
 
-### Manually close restaurant (override scheduled hours)
-POST http://localhost:8080/restaurants/{{restaurantId}}/manually-close
+### Manually open restaurant (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/restaurants/manually-open
+Authorization: Bearer {{ownerToken}}
 
-### Clear manual override (return to scheduled hours)
-POST http://localhost:8080/restaurants/{{restaurantId}}/clear-manual-override
+###
 
-### Get all restaurants (includes isOpen and manualOverrideActive)
+### Manually close restaurant (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/restaurants/manually-close
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Clear manual override (requires owner token)
+# Restaurant ID is automatically extracted from owner's JWT token
+POST http://localhost:8080/restaurants/clear-manual-override
+Authorization: Bearer {{ownerToken}}
+
+###
+
+### Get all restaurants (public endpoint - includes isOpen and manualOverrideActive)
 GET http://localhost:8080/restaurants

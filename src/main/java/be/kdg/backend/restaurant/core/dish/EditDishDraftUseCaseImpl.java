@@ -43,7 +43,8 @@ public class EditDishDraftUseCaseImpl implements EditDishDraftUseCase {
                     command.draftDish().getDescription(),
                     command.draftDish().getPrice(),
                     command.draftDish().getImageUrl(),
-                    command.draftDish().getDishVisibility()
+                    command.draftDish().getDishVisibility(),
+                    command.draftDish().getDishStatusActions()
             ));
         }else {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Draft Dish does not belong to this restaurant");

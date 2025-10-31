@@ -42,10 +42,12 @@ public class OwnerJpaAdapter implements CreateOwnerPort, UpdateOwnerPort, LoadOw
 
     private Owner mapToDomain(OwnerJpaEntity jpaEntity) {
         return new Owner(
+                OwnerId.of(jpaEntity.getId()),
                 jpaEntity.getFirstName(),
                 jpaEntity.getLastName(),
                 jpaEntity.getEmail(),
-                jpaEntity.getPassword()
+                jpaEntity.getPassword(),
+                jpaEntity.getRestaurantId() != null ? RestaurantId.of(jpaEntity.getRestaurantId()) : null
         );
     }
 

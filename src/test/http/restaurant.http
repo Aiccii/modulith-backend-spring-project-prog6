@@ -1,0 +1,91 @@
+### STEP 1: Sign in as owner (run this first to get token)
+# @name ownerLogin
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "password"
+}
+
+> {%
+    client.global.set("ownerToken", response.body.accessToken);
+    client.log("Owner token captured");
+%}
+
+###
+
+### STEP 2: Create restaurant (requires owner token)
+### NOTE: ownerId is automatically extracted from the JWT token - DO NOT include it!
+### NOTE: openingHoursSchedule expects an array of opening hours
+POST http://localhost:8080/create-restaurant
+Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
+
+{
+  "name": "Pasta Palace",
+  "address": {
+    "street": "Main Street 1",
+    "postalCode": "1000",
+    "city": "Brussels",
+    "country": "Belgium"
+  },
+  "email": "info@pastapalace.be",
+  "imageUrl": "https://example.com/pasta.jpg",
+  "cuisineType": "ITALIAN",
+  "preparationTimeInMinutes": 30,
+  "openingHoursSchedule": [
+    {
+      "dayOfWeek": "MONDAY",
+      "openingTime": "10:00:00",
+      "closingTime": "22:00:00"
+    },
+    {
+      "dayOfWeek": "TUESDAY",
+      "openingTime": "10:00:00",
+      "closingTime": "22:00:00"
+    },
+    {
+      "dayOfWeek": "WEDNESDAY",
+      "openingTime": "10:00:00",
+      "closingTime": "22:00:00"
+    },
+    {
+      "dayOfWeek": "THURSDAY",
+      "openingTime": "10:00:00",
+      "closingTime": "22:00:00"
+    },
+    {
+      "dayOfWeek": "FRIDAY",
+      "openingTime": "10:00:00",
+      "closingTime": "23:00:00"
+    },
+    {
+      "dayOfWeek": "SATURDAY",
+      "openingTime": "10:00:00",
+      "closingTime": "23:00:00"
+    }
+  ]
+}
+
+###
+
+### Get all restaurants (public endpoint - no auth required)
+GET http://localhost:8080/restaurants
+
+
+###
+GET http://localhost:8080/owner/restaurants
+
+###
+
+@restaurantId = 8fae69e2-8be2-4035-8f7b-b341233e589b
+
+### Get restaurant by ID with dishes (public endpoint - only PUBLISHED dishes returned)
+GET http://localhost:8080/restaurants/{{restaurantId}}
+
+###
+
+### Get restaurant status (public endpoint - no auth required)
+GET http://localhost:8080/restaurants/{{restaurantId}}/status
+

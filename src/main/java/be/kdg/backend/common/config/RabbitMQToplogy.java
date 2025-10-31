@@ -47,7 +47,6 @@ public class RabbitMQToplogy {
 
     @Bean
     Queue scheduledTasksQueue() {
-        // Optional: TTL/DLX-based scheduled queue (see explanation below)
         return QueueBuilder.durable(SCHEDULED_TASKS_QUEUE).build();
     }
 

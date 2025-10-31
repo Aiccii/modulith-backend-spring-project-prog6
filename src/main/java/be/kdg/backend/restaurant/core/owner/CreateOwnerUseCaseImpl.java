@@ -30,13 +30,7 @@ public class CreateOwnerUseCaseImpl implements CreateOwnerUseCase {
     public Owner createOwner(CreateOwnerCommand command) {
         log.info("Create owner command: {}", command);
 
-        Owner owner = new Owner(
-                OwnerId.create(),
-                command.owner().getFirstName(),
-                command.owner().getLastName(),
-                command.owner().getEmail(),
-                command.owner().getPassword()
-        );
+        Owner owner = command.owner();
 
         return this.createOwnerPort.create(owner);
     }

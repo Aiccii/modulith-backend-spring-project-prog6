@@ -1,84 +1,108 @@
 ### Order CRUD Operations Test File
-### Complete lifecycle: Create -> Accept -> Ready -> Delete
+### Complete lifecycle: Sign in as customer -> Create order -> Owner accepts -> Owner marks ready -> Delete
 
-### Variables (update these with your actual IDs)
-@restaurantId = 6d87fb1e-9665-4bd2-9be3-2e9abcd9d2c6
-@customerId = 817bdfd1-4817-4791-9333-5cff6f2c93e4
-@orderId = 022df0d8-c64a-4852-9d65-c0775f93fc1f
-
-###
-
-### Step 1: Create a new order
-POST http://localhost:8080/orders
+### STEP 1: Sign in as customer (run this first to get customer token)
+# @name customerLogin
+POST http://localhost:8080/auth/signin
 Content-Type: application/json
 
 {
-  "restaurantId": "{{restaurantId}}",
-  "customerId": "{{customerId}}"
+  "username": "customer",
+  "password": "password"
+}
+
+> {%
+    client.global.set("customerToken", response.body.accessToken);
+    client.log("Customer token captured");
+%}
+
+###
+
+### STEP 2: Sign in as owner (run this to get owner token)
+# @name ownerLogin
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "username": "owner",
+  "password": "password"
+}
+
+> {%
+    client.global.set("ownerToken", response.body.accessToken);
+    client.log("Owner token captured");
+%}
+
+###
+
+### Variables (update with your actual restaurant ID)
+@restaurantId = 6d87fb1e-9665-4bd2-9be3-2e9abcd9d2c6
+
+###
+
+### STEP 3: Create a new order (requires customer token)
+### NOTE: customerId is automatically extracted from the JWT token - DO NOT include it!
+POST http://localhost:8080/create-order
+Content-Type: application/json
+Authorization: Bearer {{customerToken}}
+
+{
+  "restaurantId": "{{restaurantId}}"
 }
 
 > {%
     client.test("Order created successfully", function() {
         client.assert(response.status === 201, "Response status is 201");
         client.global.set("orderId", response.body.orderId);
+        client.log("Order ID: " + response.body.orderId);
+        client.log("Tracking Token: " + response.body.trackingToken);
+        client.log("Tracking URL: " + response.body.trackingUrl);
     });
 %}
 
 ###
 
-### Step 2: Accept the order (triggers OrderAcceptedEvent -> RabbitMQ)
-POST http://localhost:8080/orders/{{orderId}}/accept
+### STEP 4: Accept the order (requires owner token, triggers OrderAcceptedEvent -> RabbitMQ)
+POST http://localhost:8080/order/{{orderId}}/accept
 Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
 
 ###
 
-### Step 3: Mark order as ready (triggers OrderReadyEvent -> RabbitMQ)
-POST http://localhost:8080/orders/{{orderId}}/ready
+### STEP 5: Mark order as ready (requires owner token, triggers OrderReadyEvent -> RabbitMQ)
+POST http://localhost:8080/order/{{orderId}}/ready
 Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
 
 ###
 
-### Step 4: Delete the order
-DELETE http://localhost:8080/orders/{{orderId}}
+### STEP 6: Delete the order (requires owner or customer token)
+DELETE http://localhost:8080/order/{{orderId}}
+Authorization: Bearer {{customerToken}}
 
 ###
 
-### Example with hardcoded UUIDs:
-
-### Create Order
-POST http://localhost:8080/orders
+### Alternative: Reject Order (requires owner token, instead of accepting)
+POST http://localhost:8080/order/{{orderId}}/reject
 Content-Type: application/json
+Authorization: Bearer {{ownerToken}}
 
 {
-  "restaurantId": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
-  "customerId": "b2c3d4e5-f6a7-5b6c-9d0e-1f2a3b4c5d6e"
+  "rejectionReason": "Ingredients not available"
 }
 
 ###
 
-### Accept Order (use orderId from create response)
-POST http://localhost:8080/orders/PASTE-ORDER-ID-HERE/accept
+### Example with specific restaurant ID:
+
+### Create Order for specific restaurant (requires customer token)
+### NOTE: customerId is automatically extracted from JWT - DO NOT include it!
+POST http://localhost:8080/create-order
 Content-Type: application/json
-
-###
-
-### Mark Order Ready
-POST http://localhost:8080/orders/PASTE-ORDER-ID-HERE/ready
-Content-Type: application/json
-
-###
-
-### Delete Order
-DELETE http://localhost:8080/orders/PASTE-ORDER-ID-HERE
-
-###
-
-### Reject Order (alternative to accept)
-POST http://localhost:8080/orders/PASTE-ORDER-ID-HERE/reject
-Content-Type: application/json
+Authorization: Bearer {{customerToken}}
 
 {
-  "rejectionReason": "Ingredients not available"
+  "restaurantId": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"
 }
 
 ###

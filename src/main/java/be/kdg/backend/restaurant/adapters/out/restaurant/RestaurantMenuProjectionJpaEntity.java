@@ -88,3 +88,4 @@ public class RestaurantMenuProjectionJpaEntity {
         this.priceRange = priceRange;
     }
 }
+

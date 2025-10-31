@@ -11,13 +11,11 @@ import java.util.UUID;
 public interface VisibilityDateChangerJpaRepository extends JpaRepository<VisibilityDateChangerJpaEntity, UUID> {
 
     /**
-     * Finds all scheduled changes that are due (scheduled date is before or equal to the given time)
+     * finds all scheduled changes that are due (scheduled date is before or equal to the given time)
      * and have not been applied yet
      */
     List<VisibilityDateChangerJpaEntity> findByScheduledDateBeforeAndAppliedFalse(LocalDateTime date);
 
-    /**
-     * Finds all pending scheduled changes for a specific dish
-     */
+    // finds all pending scheduled changes for a specific dish
     List<VisibilityDateChangerJpaEntity> findByDishIdAndAppliedFalse(UUID dishId);
 }

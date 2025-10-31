@@ -3,11 +3,13 @@ package be.kdg.backend.restaurant.adapters.in.response;
 import be.kdg.backend.restaurant.domain.dish.*;
 import be.kdg.backend.restaurant.domain.restaurant.RestaurantId;
 
+import java.util.Set;
+
 public record DraftDishDto(
         DishId baseDishId,
         String name,
         DishType dishType,
-        FoodTags foodTags,
+        Set<FoodTags> foodTags,
         String description,
         float price,
         String imageUrl,

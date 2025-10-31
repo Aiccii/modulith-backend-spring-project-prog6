@@ -32,7 +32,7 @@ public class MarkOrderReadyUseCaseImpl implements MarkOrderReadyUseCase {
         order.markReady();
         saveOrderPort.saveOrder(order);
 
-        // Publish event for external systems (via RabbitMQ)
+        // Publish event for external RabbitMQ
         OrderReadyEvent event = new OrderReadyEvent(order.getId().id(), order.getRestaurantId());
         eventPublisher.publishEvent(event);
     }

@@ -9,3 +9,4 @@ public record DishMarkedOutOfStockEvent(UUID uuid, EventCatalogue eventCatalogue
         this(UUID.randomUUID(), EventCatalogue.DISH_OUT_OF_STOCK, LocalDateTime.now(), restaurantId, dishId);
     }
 }
+
